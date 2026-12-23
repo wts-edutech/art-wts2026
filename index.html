@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fcfaf6" />
+  <title>ระบบรับสมัครการประกวดวาดภาพระบายสี งานเปิดบ้านวิชาการ (Open House) โรงเรียนวชิรธรรมสาธิต</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="stylesheet" href="styles.css?v=20261223v30" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+</head>
+<body>
+
+  <!-- แถบข้อมูลหน่วยงานส่วนบนสุด (Institutional Bar) -->
+  <div class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <span id="displayTopSchool">โรงเรียนวชิรธรรมสาธิต</span>
+        <span class="top-bar-divider">|</span>
+        <span id="displayTopDistrict">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2</span>
+      </div>
+      <div>
+        <span style="font-family:'Prompt',sans-serif; font-size:0.82rem; color:#ffffff;">🎨 กลุ่มสาระการเรียนรู้ศิลปะ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- แถบหัวเว็บไซต์และเมนูหลัก (โทนพาสเทลครีม-ชมพูโรส-เขียวมัทฉะ ตามภาพต้นแบบ) -->
+  <header class="navbar no-print">
+    <div class="nav-container">
+      <a href="#" class="brand" onclick="switchView('home'); return false;">
+        <img src="logo.png" alt="ตราสัญลักษณ์โรงเรียนวชิรธรรมสาธิต" class="school-logo-nav js-school-logo" />
+        <div class="brand-text">
+          <h1 id="navEventName">ระบบรับสมัครการประกวดวาดภาพระบายสี <span class="brand-pink-line">งาน Open House</span></h1>
+          <p id="navDeptSubtitle">กลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนวชิรธรรมสาธิต กรุงเทพมหานคร</p>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-btn active" id="navBtnHome" onclick="switchView('home')">
+          <svg class="icon-svg" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          ระเบียบการแข่งขัน
+        </button>
+        <button class="nav-btn" id="navBtnRegister" onclick="goToRegister()">
+          <svg class="icon-svg" style="width:16px;height:16px;stroke:#5d8f56;" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          ส่งใบสมัครเข้าแข่งขัน
+        </button>
+        <button class="nav-btn" id="navBtnLookup" onclick="switchView('lookup')">
+          <svg class="icon-svg" style="width:16px;height:16px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          ตรวจสอบรายชื่อผู้สมัคร
+        </button>
+        <button class="nav-btn" id="navBtnResults" onclick="switchView('results')">
+          <svg class="icon-svg" style="width:16px;height:16px;stroke:#df5883;" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          ประกาศผลรางวัล
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: หน้าหลัก ระเบียบการ และแบบฟอร์มใบสมัคร ==================== -->
+  <main id="viewHome" class="view-panel active">
+
+    <!-- ส่วนหัวเว็บโทนสีน้ำพาสเทลครีม-ชมพูโรส-เขียวมัทฉะ -->
+    <section class="hero-official">
+      <div class="hero-scene-grid">
+
+        <!-- คอลัมน์ซ้าย -->
+        <div>
+          <div class="hero-kicker-bar">
+            <div class="hero-kicker" id="displayHeroKicker">ประกาศกลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนวชิรธรรมสาธิต</div>
+            <div id="displayHeroKickerSub">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2</div>
+          </div>
+
+          <!-- หัวข้อใหญ่ + ขาตั้งวาดรูปสีน้ำและโหลพู่กันด้านขวา -->
+          <div class="hero-title-easel-row">
+            <div class="title-doodle-Wrap">
+              <svg class="pink-drops-doodle" viewBox="0 0 32 32" fill="none">
+                <path d="M18 6 C12 8, 10 14, 15 16 C20 14, 21 9, 18 6 Z" stroke="#e46b92" stroke-width="1.8" fill="#fbd6e3"/>
+                <path d="M8 17 C4 19, 4 24, 9 25 C13 23, 12 18, 8 17 Z" stroke="#e46b92" stroke-width="1.8" fill="#fbd6e3"/>
+              </svg>
+
+              <div class="clean-title-block" id="displayHeroMainTitle">
+                <span class="clean-line-green">การแข่งขันทักษะวิชาการ</span>
+                <span class="clean-line-green">กิจกรรมประกวดวาดภาพระบายสี</span>
+                <span class="clean-line-green">เนื่องในงานเปิดบ้านวิชาการ</span>
+                <span class="watercolor-pink-brush">(Wachirathamsathit Open House)</span>
+              </div>
+            </div>
+
+            <!-- ภาพวาดขาตั้งภาพสีน้ำ + โหลพู่กันผูกเชือกป่าน + ม้วนเทปวาชิ 2 สี -->
+            <div class="easel-illustration-wrap" aria-hidden="true">
+              <svg viewBox="0 0 210 245" width="185" height="220" fill="none">
+                <!-- หยดสีเขียวเล็กๆ ด้านบน -->
+                <ellipse cx="122" cy="14" rx="3" ry="7" transform="rotate(15 122 14)" stroke="#6d9b58" stroke-width="1.6" fill="#dcecd0"/>
+                <ellipse cx="134" cy="18" rx="2.8" ry="6" transform="rotate(32 134 18)" stroke="#6d9b58" stroke-width="1.6" fill="#dcecd0"/>
+                <!-- ดอกไม้พีชเล็กด้านซ้ายขาตั้ง -->
+                <g transform="translate(18, 62)">
+                  <circle cx="8" cy="4" r="3.5" fill="#fbcbb9"/><circle cx="12" cy="7" r="3.5" fill="#fbcbb9"/><circle cx="10" cy="12" r="3.5" fill="#fbcbb9"/><circle cx="5" cy="12" r="3.5" fill="#fbcbb9"/><circle cx="4" cy="7" r="3.5" fill="#fbcbb9"/><circle cx="8" cy="8" r="2.2" fill="#f59e0b"/>
+                </g>
+                <!-- ขาตั้งไม้ A-frame -->
+                <line x1="108" y1="22" x2="54" y2="215" stroke="#c89662" stroke-width="7" stroke-linecap="round"/>
+                <line x1="114" y1="22" x2="156" y2="212" stroke="#c89662" stroke-width="6.5" stroke-linecap="round"/>
+                <line x1="112" y1="35" x2="132" y2="198" stroke="#b37f4c" stroke-width="5" stroke-linecap="round"/>
+                <!-- เฟรมกระดาษสีน้ำบนขาตั้ง -->
+                <g transform="rotate(4 106 104)">
+                  <rect x="56" y="42" width="102" height="122" rx="3" fill="#ffffff" stroke="#d5cabb" stroke-width="1.8"/>
+                  <!-- ภาพวิวต้นไม้สีน้ำพาสเทลในเฟรม -->
+                  <rect x="62" y="48" width="90" height="110" fill="#f5fafd"/>
+                  <ellipse cx="95" cy="68" rx="36" ry="18" fill="#d9eef9" opacity="0.8"/>
+                  <ellipse cx="126" cy="76" rx="24" ry="12" fill="#fce4ec" opacity="0.65"/>
+                  <ellipse cx="86" cy="112" rx="22" ry="18" fill="#a8cf93"/>
+                  <ellipse cx="114" cy="108" rx="20" ry="20" fill="#93c17e"/>
+                  <ellipse cx="136" cy="116" rx="16" ry="14" fill="#b7d8a3"/>
+                  <rect x="62" y="122" width="90" height="36" fill="#d7eac8"/>
+                  <path d="M62 134 Q105 124 152 138 L152 158 L62 158 Z" fill="#bfdca9"/>
+                  <!-- ตัวหนีบไม้ด้านบนเฟรม -->
+                  <rect x="96" y="34" width="22" height="12" rx="2" fill="#dfae78" stroke="#9e6d3b" stroke-width="1.2"/>
+                </g>
+                <!-- คานวางภาพ -->
+                <rect x="44" y="160" width="122" height="8" rx="3" transform="rotate(4 105 164)" fill="#d6a36e" stroke="#9e6d3b" stroke-width="1.3"/>
+                <!-- ม้วนเทปวาชิ 2 สีวางซ้อนกัน -->
+                <ellipse cx="114" cy="222" rx="16" ry="6" fill="#f8d2df" stroke="#caa0ae" stroke-width="1.2"/>
+                <rect x="98" y="213" width="32" height="9" rx="3" fill="#f8d2df" stroke="#caa0ae" stroke-width="1.2"/>
+                <ellipse cx="114" cy="213" rx="16" ry="5.5" fill="#fdf2f6" stroke="#caa0ae" stroke-width="1.2"/>
+                <ellipse cx="112" cy="208" rx="14" ry="5" fill="#cce0bc" stroke="#95ae82" stroke-width="1.2"/>
+                <rect x="98" y="200" width="28" height="8" rx="3" fill="#cce0bc" stroke="#95ae82" stroke-width="1.2"/>
+                <ellipse cx="112" cy="200" rx="14" ry="4.8" fill="#eef6e6" stroke="#95ae82" stroke-width="1.2"/>
+                <!-- โหลแก้วใส่พู่กันผูกเชือกป่าน -->
+                <line x1="153" y1="188" x2="144" y2="142" stroke="#9c693a" stroke-width="3" stroke-linecap="round"/>
+                <path d="M144 142 C140 135, 143 130, 145 136 Z" fill="#b47b49"/>
+                <line x1="159" y1="188" x2="160" y2="132" stroke="#8a582c" stroke-width="3.4" stroke-linecap="round"/>
+                <path d="M160 132 C157 123, 163 123, 161 132 Z" fill="#7c4d25"/>
+                <line x1="165" y1="188" x2="177" y2="136" stroke="#b37a45" stroke-width="4" stroke-linecap="round"/>
+                <path d="M177 136 C176 124, 184 126, 179 137 Z" fill="#c98850"/>
+                <rect x="142" y="180" width="34" height="46" rx="7" fill="rgba(235, 245, 248, 0.72)" stroke="#9aa8ad" stroke-width="1.6"/>
+                <ellipse cx="159" cy="180" rx="14" ry="4" fill="#ffffff" stroke="#9aa8ad" stroke-width="1.5"/>
+                <path d="M142 195 H176" stroke="#b58352" stroke-width="2"/>
+                <path d="M168 195 C175 190, 178 198, 170 200 M168 195 C176 199, 173 206, 167 201" stroke="#b58352" stroke-width="1.6" fill="none"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="hero-subtitle" id="displayHeroSubtitle">
+            ขอเชิญสถานศึกษาส่งนักเรียนระดับชั้นประถมศึกษาปีที่ 4–6 และระดับชั้นมัธยมศึกษาปีที่ 1–3 เข้าร่วมการประกวดวาดภาพระบายสี เพื่อส่งเสริมทักษะทางทัศนศิลป์และความคิดสร้างสรรค์ของเยาวชน
+          </p>
+
+          <!-- จานสีเซรามิกสีน้ำ + กระดาษสมุดฉีกหัวข้อการประกวด -->
+          <div class="topic-row-with-palette">
+            <svg class="side-ceramic-palette" viewBox="0 0 130 100" fill="none" aria-hidden="true">
+              <path d="M24 28 C8 34, 8 72, 32 84 C58 96, 106 88, 118 64 C126 48, 108 42, 106 32 C104 18, 52 16, 24 28 Z" fill="#fbf4ea" stroke="#cbbba8" stroke-width="1.8"/>
+              <circle cx="96" cy="64" r="7" fill="#fcfaf6" stroke="#cbbba8" stroke-width="1.6"/>
+              <ellipse cx="34" cy="46" rx="13" ry="10" fill="#f5a9c1" opacity="0.85"/>
+              <ellipse cx="62" cy="36" rx="12" ry="9" fill="#f6bd9c" opacity="0.85"/>
+              <ellipse cx="88" cy="40" rx="11" ry="8.5" fill="#f7df8b" opacity="0.85"/>
+              <ellipse cx="42" cy="68" rx="12" ry="9" fill="#f39ab5" opacity="0.8"/>
+              <ellipse cx="70" cy="68" rx="12" ry="8.5" fill="#b7d7b8" opacity="0.85"/>
+            </svg>
+
+            <div class="topic-official-box">
+              <svg class="paperclip-coral" viewBox="0 0 36 60" fill="none">
+                <path d="M11 18 V44 C11 51 24 51 24 44 V13 C24 6 8 6 8 13 V42" stroke="#e47878" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+              <span class="plaid-washi-tape"></span>
+
+              <div class="topic-label-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#df5883" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="9" cy="10" r="1.2" fill="#df5883"/><circle cx="13" cy="8.5" r="1.2" fill="#df5883"/><circle cx="15.5" cy="11.5" r="1.2" fill="#df5883"/><circle cx="9.5" cy="14" r="1.2" fill="#df5883"/>
+                </svg>
+                <span id="displayTopicLabel">หัวข้อการประกวด (COMPETITION THEME)</span>
+              </div>
+              <div class="topic-official-value" id="displayTopicMain">
+                <div style="font-size:0.92em; line-height:1.42; margin-bottom:0.2rem;"><span style="color:var(--rose-600); font-weight:600;">ป.4–ป.6 :</span> “ร้อยใจภักดิ์ รักแม่แห่งแผ่นดิน”</div>
+                <div style="font-size:0.92em; line-height:1.42;"><span style="color:var(--forest-800); font-weight:600;">ม.1–ม.3 :</span> “ศิลป์แห่งแผ่นดิน: สืบสานพระราชปณิธานพระพันปีหลวง”</div>
+              </div>
+              <div class="topic-official-sub" id="displayTopicNote">กระดาษวาดเขียน 100 ปอนด์ ขนาด A3 (29.7 × 42.0 ซม.) ประทับตรากลุ่มสาระฯ ศิลปะ
+โดยทางโรงเรียนจัดเตรียมให้</div>
+
+              <svg class="topic-leaf-corner" viewBox="0 0 40 32" fill="none">
+                <path d="M8 28 Q20 18 32 6" stroke="#76a35e" stroke-width="1.6" stroke-linecap="round"/>
+                <ellipse cx="22" cy="14" rx="6" ry="3" transform="rotate(-35 22 14)" fill="#9ec486"/>
+                <ellipse cx="27" cy="19" rx="5.5" ry="2.8" transform="rotate(20 27 19)" fill="#9ec486"/>
+                <circle cx="14" cy="14" r="2.2" fill="#f49db8"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- ปุ่มคู่ชมพูโรส & ปุ่มขาวขอบเขียวมัทฉะ พร้อมลูกศร > ตามต้นแบบ -->
+          <div class="hero-actions">
+            <button type="button" class="btn btn-hero-secondary" id="heroPdfDownloadBtn" style="display:none;" onclick="downloadOfficialRegulationPdf()">
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="js-pdf-btn-label">ดาวน์โหลดหนังสือเชิญ / ระเบียบการ (PDF)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- คอลัมน์ขวา: สมุดสไปรัล 7 ห่วง + คลิปหนีบสีชมพู + แถบเขียวมัทฉะ + หลอดสีดอกไม้มุมขวาล่าง -->
+        <div>
+          <div class="schedule-panel-wrap">
+            <aside class="schedule-panel">
+              <!-- ห่วงสมุดสไปรัลด้านบน -->
+              <svg class="spiral-rings-svg" viewBox="0 0 260 34" fill="none">
+                <g stroke="#c8bfb2" stroke-width="3.2" stroke-linecap="round">
+                  <path d="M18 24 C14 6, 28 6, 25 24"/><circle cx="22" cy="25" r="3.2" fill="#d9d1c5" stroke="none"/>
+                  <path d="M54 24 C50 6, 64 6, 61 24"/><circle cx="58" cy="25" r="3.2" fill="#d9d1c5" stroke="none"/>
+                  <path d="M90 24 C86 6, 100 6, 97 24"/><circle cx="94" cy="25" r="3.2" fill="#d9d1c5" stroke="none"/>
+                  <path d="M126 24 C122 6, 136 6, 133 24"/><circle cx="130" cy="25" r="3.2" fill="#d9d1c5" stroke="none"/>
+                  <path d="M162 24 C158 6, 172 6, 169 24"/><circle cx="166" cy="25" r="3.2" fill="#d9d1c5" stroke="none"/>
+                  <path d="M198 24 C194 6, 208 6, 205 24"/><circle cx="202" cy="25" r="3.2" fill="#d9d1c5" stroke="none"/>
+                  <path d="M234 24 C230 6, 244 6, 241 24"/><circle cx="238" cy="25" r="3.2" fill="#d9d1c5" stroke="none"/>
+                </g>
+              </svg>
+
+              <!-- คลิปหนีบกระดาษสีชมพู (Binder Clip) + กิ่งดอกไม้เล็ก -->
+              <svg class="binder-clip-svg" viewBox="0 0 90 74" fill="none">
+                <path d="M14 34 Q18 18 24 10" stroke="#7ba362" stroke-width="1.5"/>
+                <ellipse cx="15" cy="23" rx="5" ry="2.5" transform="rotate(-30 15 23)" fill="#9cc283"/>
+                <ellipse cx="23" cy="21" rx="5" ry="2.5" transform="rotate(25 23 21)" fill="#9cc283"/>
+                <circle cx="24" cy="9" r="3.5" fill="#f7b7c9"/>
+                <g transform="translate(42, 6) rotate(14)">
+                  <path d="M12 22 L16 6 C17 2, 27 2, 28 6 L32 22" stroke="#9e7b74" stroke-width="2.2" fill="none"/>
+                  <rect x="4" y="20" width="36" height="24" rx="4" fill="#f5a6b8" stroke="#b96a7c" stroke-width="1.6"/>
+                  <line x1="22" y1="20" x2="22" y2="44" stroke="#b96a7c" stroke-width="1.4"/>
+                </g>
+              </svg>
+
+              <div class="schedule-panel-header">
+                <h3>
+                  <svg class="icon-svg" style="width:21px;height:21px;stroke:#ffffff;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span id="displayScheduleHeading">กำหนดการจัดการแข่งขัน</span>
+                </h3>
+              </div>
+
+              <div class="schedule-table">
+                <div class="schedule-row">
+                  <div class="schedule-key">
+                    <span class="sched-icon-box sage">
+                      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </span>
+                    <span>กำหนดปิดรับสมัคร</span>
+                  </div>
+                  <div class="schedule-val" id="displayDeadline">วันที่ 8 มกราคม 2570 เวลา 16.00 น.</div>
+                </div>
+                <div class="schedule-row">
+                  <div class="schedule-key">
+                    <span class="sched-icon-box blush">
+                      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </span>
+                    <span>วันที่จัดการแข่งขัน</span>
+                  </div>
+                  <div class="schedule-val" id="displayCompDate">วันจัดงานเปิดบ้านวิชาการ (Open House) โรงเรียนวชิรธรรมสาธิต</div>
+                </div>
+                <div class="schedule-row">
+                  <div class="schedule-key">
+                    <span class="sched-icon-box sage">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                    </span>
+                    <span>เวลาแข่งขัน</span>
+                  </div>
+                  <div class="schedule-val" id="displayCompTime">ลงทะเบียน 07.00 – 08.00 น. | แข่งขัน 09.00 – 12.00 น.</div>
+                </div>
+                <div class="schedule-row">
+                  <div class="schedule-key">
+                    <span class="sched-icon-box blush">
+                      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <span>สถานที่แข่งขัน</span>
+                  </div>
+                  <div class="schedule-val" id="displayVenue">อาคาร 1 ชั้น 2 (กลุ่มสาระการเรียนรู้ศิลปะ)</div>
+                </div>
+              </div>
+
+              <div class="schedule-note-pill">
+                <svg class="icon-svg" style="width:19px;height:19px;stroke:#1e5b3a;" viewBox="0 0 24 24">
+                  <path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                </svg>
+                <span id="displayScheduleNote"><strong>หมายเหตุ :</strong> ผู้เข้าแข่งขันกรุณารายงานตัว ณ จุดลงทะเบียนก่อนเวลาแข่งขัน</span>
+              </div>
+            </aside>
+          </div>
+
+          <!-- ภาพวาดหลอดสีน้ำและดอกไม้สีชมพูมุมขวาล่างตามภาพต้นแบบ -->
+          <div class="hero-tube-flowers-corner" aria-hidden="true">
+            <svg width="220" height="76" viewBox="0 0 230 80" fill="none">
+              <!-- หลอดสีน้ำแนวนอน -->
+              <g transform="translate(18, 34) rotate(8)">
+                <rect x="0" y="9" width="12" height="14" rx="2" fill="#cfd6dc" stroke="#8a949c" stroke-width="1.4"/>
+                <path d="M12 10 L22 4 L92 4 L96 28 L22 28 L12 22 Z" fill="#f7f5f0" stroke="#9aa39b" stroke-width="1.4"/>
+                <rect x="42" y="4.8" width="24" height="22.4" fill="#a8c694"/>
+                <line x1="92" y1="4" x2="92" y2="28" stroke="#9aa39b" stroke-width="2"/>
+              </g>
+              <!-- ดอกไม้สีชมพูพาสเทล 2 ดอก -->
+              <path d="M168 76 Q165 48 156 30" stroke="#7aa364" stroke-width="1.8" fill="none"/>
+              <path d="M180 76 Q186 50 198 22" stroke="#7aa364" stroke-width="1.8" fill="none"/>
+              <ellipse cx="164" cy="58" rx="9" ry="3.8" transform="rotate(-35 164 58)" fill="#9ec486"/>
+              <ellipse cx="188" cy="56" rx="9.5" ry="3.8" transform="rotate(30 188 56)" fill="#9ec486"/>
+              <!-- ดอกซ้าย -->
+              <g transform="translate(144, 18)">
+                <circle cx="12" cy="5" r="5.5" fill="#f8b4c8"/><circle cx="18" cy="10" r="5.5" fill="#f8b4c8"/><circle cx="15" cy="17" r="5.5" fill="#f8b4c8"/><circle cx="8" cy="17" r="5.5" fill="#f8b4c8"/><circle cx="6" cy="10" r="5.5" fill="#f8b4c8"/><circle cx="12" cy="11.5" r="3.2" fill="#f59e0b"/>
+              </g>
+              <!-- ดอกขวา -->
+              <g transform="translate(186, 8)">
+                <circle cx="12" cy="5" r="6" fill="#f9c2d3"/><circle cx="19" cy="10" r="6" fill="#f9c2d3"/><circle cx="16" cy="18" r="6" fill="#f9c2d3"/><circle cx="8" cy="18" r="6" fill="#f9c2d3"/><circle cx="5" cy="10" r="6" fill="#f9c2d3"/><circle cx="12" cy="12" r="3.5" fill="#f59e0b"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- รายละเอียดประเภทและระดับชั้นการแข่งขัน -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title-bar">
+          <h2 id="displayCatSecTitle">ประเภทและระดับชั้นที่เปิดรับสมัคร</h2>
+          <p id="displayCatSecDesc">แบ่งการแข่งขันออกเป็น 2 ระดับชั้น ตามรูปแบบผู้เข้าแข่งขันและเทคนิคสีที่กำหนด</p>
+        </div>
+
+        <div class="category-grid">
+          <!-- ประเภทที่ 1: ประถมศึกษา -->
+          <div class="category-card primary-level">
+            <div>
+              <div class="cat-header">
+                <span class="cat-code" id="displayCat1Tag">ประเภทการแข่งขันที่ 1 • ระดับประถมศึกษา</span>
+                <h3 id="displayCat1Title">ระดับชั้นประถมศึกษาปีที่ 4 – 6</h3>
+                <p id="displayCat1Subtitle">รูปแบบการแข่งขันประเภทคู่ (รับสมัคร 20 ทีม • โรงเรียนละไม่เกิน 3 ทีม)</p>
+              </div>
+              <div class="cat-body">
+                <table class="spec-table">
+                  <tbody>
+                    <tr>
+                      <td class="spec-k">คุณสมบัติผู้สมัคร</td>
+                      <td class="spec-v" id="displayCat1Eligibility">นักเรียนที่กำลังศึกษาอยู่ในระดับชั้น ป.4 – ป.6 (คละชั้นปีในทีมได้ • โรงเรียนละไม่เกิน 3 ทีม)</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">รูปแบบการแข่งขัน</td>
+                      <td class="spec-v" id="displayCat1Format">ประเภทคู่ (1 ทีม มีผู้เข้าแข่งขัน 2 คน • รับ 20 ทีม โรงเรียนละไม่เกิน 3 ทีม)</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">เทคนิคสีที่กำหนด</td>
+                      <td class="spec-v" id="displayCat1Technique">สีไม้ หรือ สีชอล์กน้ำมัน</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">ขนาดกระดาษ</td>
+                      <td class="spec-v" id="displayCat1PaperSize">กระดาษวาดเขียน 100 ปอนด์ ขนาด A3 (29.7 × 42.0 ซม.)</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">หัวข้อการแข่งขัน</td>
+                      <td class="spec-v" id="cardTopicPrimary">“ร้อยใจภักดิ์ รักแม่แห่งแผ่นดิน”</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div id="cat1QuotaBox" class="quota-bar-box" style="display:none;"></div>
+                <button type="button" id="displayCat1Btn" class="btn btn-primary" style="width:100%;" onclick="selectCategoryAndScroll('primary')">
+                  เลือกสมัครระดับประถมศึกษา (ป.4 – ป.6)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ประเภทที่ 2: มัธยมศึกษาตอนต้น -->
+          <div class="category-card junior-level">
+            <div>
+              <div class="cat-header">
+                <span class="cat-code" id="displayCat2Tag">ประเภทการแข่งขันที่ 2 • ระดับมัธยมศึกษาตอนต้น</span>
+                <h3 id="displayCat2Title">ระดับชั้นมัธยมศึกษาปีที่ 1 – 3</h3>
+                <p id="displayCat2Subtitle">รูปแบบการแข่งขันประเภทเดี่ยว (รับสมัคร 20 คน • โรงเรียนละไม่เกิน 3 คน)</p>
+              </div>
+              <div class="cat-body">
+                <table class="spec-table">
+                  <tbody>
+                    <tr>
+                      <td class="spec-k">คุณสมบัติผู้สมัคร</td>
+                      <td class="spec-v" id="displayCat2Eligibility">นักเรียนที่กำลังศึกษาอยู่ในระดับชั้น ม.1 – ม.3 (โรงเรียนละไม่เกิน 3 คน)</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">รูปแบบการแข่งขัน</td>
+                      <td class="spec-v" id="displayCat2Format">ประเภทเดี่ยว (รับสมัครจำนวน 20 คน • โรงเรียนละไม่เกิน 3 คนเท่านั้น)</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">เทคนิคสีที่กำหนด</td>
+                      <td class="spec-v" id="displayCat2Technique">สีโปสเตอร์ (Poster Color)</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">ขนาดกระดาษ</td>
+                      <td class="spec-v" id="displayCat2PaperSize">กระดาษวาดเขียน 100 ปอนด์ ขนาด A3 (29.7 × 42.0 ซม.)</td>
+                    </tr>
+                    <tr>
+                      <td class="spec-k">หัวข้อการแข่งขัน</td>
+                      <td class="spec-v" id="cardTopicJunior">“ศิลป์แห่งแผ่นดิน: สืบสานพระราชปณิธานพระพันปีหลวง”</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div id="cat2QuotaBox" class="quota-bar-box" style="display:none;"></div>
+                <button type="button" id="displayCat2Btn" class="btn btn-green" style="width:100%;" onclick="selectCategoryAndScroll('junior')">
+                  เลือกสมัครระดับมัธยมศึกษาตอนต้น (ม.1 – ม.3)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ระเบียบการและหลักเกณฑ์การแข่งขัน -->
+    <section class="section">
+      <div class="container">
+        <div class="document-card">
+          <div class="doc-header">
+            <h3 id="displayRulesMainTitle">ระเบียบการและข้อกำหนดการแข่งขันประกวดวาดภาพระบายสี</h3>
+            <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+              <span id="displayRulesDeptLabel">กลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนวชิรธรรมสาธิต</span>
+              <button type="button" id="rulesPdfDownloadBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="downloadOfficialRegulationPdf()">
+                <span class="js-pdf-btn-label">ดาวน์โหลดระเบียบการ (PDF)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rules-two-col">
+            <div class="clause-block">
+              <h4 id="displayClause1Title">ข้อ 1. คุณสมบัติ วัสดุอุปกรณ์ และขนาดผลงาน</h4>
+              <ol id="displayClause1List">
+                <li>เป็นการแข่งขันวาดภาพระบายสี บนกระดาษวาดเขียน 100 ปอนด์ ขนาด A3 (29.7 × 42.0 ซม.) ซึ่งประทับตรากลุ่มสาระฯ ศิลปะ โดยทางโรงเรียนจัดเตรียมให้</li>
+                <li>ระดับประถมศึกษา (ป.4 – ป.6): หัวข้อ “ร้อยใจภักดิ์ รักแม่แห่งแผ่นดิน” แข่งขันประเภทคู่ (1 ทีม มีผู้เข้าแข่งขัน 2 คน) อนุญาตให้ใช้ สีไม้ หรือ สีชอล์กน้ำมัน โดยผู้เข้าแข่งขันนำสี ดินสอ ยางลบ กบเหลา และไม้บรรทัดมาเอง</li>
+                <li>ระดับมัธยมศึกษาตอนต้น (ม.1 – ม.3): หัวข้อ “ศิลป์แห่งแผ่นดิน: สืบสานพระราชปณิธานพระพันปีหลวง” แข่งขันประเภทเดี่ยว รับสมัครจำนวน 20 คน (โรงเรียนละไม่เกิน 3 คนเท่านั้น) กำหนดให้ใช้สีโปสเตอร์ โดยผู้เข้าแข่งขันนำสี ดินสอ ยางลบ กบเหลา ไม้บรรทัด และอุปกรณ์ระบายสีมาเอง</li>
+              </ol>
+            </div>
+
+            <div class="clause-block">
+              <h4 id="displayClause2Title">ข้อ 2. ข้อกำหนดและข้อปฏิบัติระหว่างการแข่งขัน</h4>
+              <ol id="displayCustomRules">
+                <li>สร้างสรรค์ผลงานด้วยตนเองภายในพื้นที่และเวลาที่กำหนดเท่านั้น</li>
+                <li>ไม่อนุญาตให้ใช้อุปกรณ์อิเล็กทรอนิกส์ (มือถือ/แท็บเล็ต) ดูแบบระหว่างแข่งขัน</li>
+                <li>ไม่อนุญาตให้ผู้ปกครองหรือครูผู้ควบคุมเข้ามาช่วยร่างภาพหรือให้คำแนะนำใกล้ชิด</li>
+                <li>เมื่อหมดเวลา ให้หยุดทำทันที และเขียน ชื่อ-สกุล / โรงเรียน / ระดับชั้น / เบอร์โทรศัพท์ติดต่อ ไว้ด้านหลังกระดาษก่อนส่งกรรมการ</li>
+                <li>ผลการตัดสินของคณะกรรมการถือเป็นที่สิ้นสุด</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- ข้อ 3. เกณฑ์การให้คะแนน (100 คะแนน) -->
+          <div class="clause-block criteria-box">
+            <h4>ข้อ 3. เกณฑ์การให้คะแนน (100 คะแนน)</h4>
+            <div class="table-responsive criteria-table-wrap">
+              <table class="criteria-table">
+                <thead>
+                  <tr>
+                    <th>เกณฑ์การประเมิน</th>
+                    <th>รายละเอียด</th>
+                    <th class="score-col">คะแนน</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="crit-name">1. ความสอดคล้องกับหัวข้อ</td>
+                    <td>ถ่ายทอดเรื่องราวหรือสัญลักษณ์ของพระพันปีหลวงได้ชัดเจนและถูกต้อง</td>
+                    <td class="score-col"><span class="score-pill">30</span></td>
+                  </tr>
+                  <tr>
+                    <td class="crit-name">2. ความสวยงามและองค์ประกอบศิลป์</td>
+                    <td>การจัดวางภาพ สมดุล และความน่าสนใจ</td>
+                    <td class="score-col"><span class="score-pill">25</span></td>
+                  </tr>
+                  <tr>
+                    <td class="crit-name">3. การใช้สีและเทคนิค</td>
+                    <td>ความชำนาญในการระบายสี ความเรียบร้อย และการเก็บรายละเอียดทันเวลา</td>
+                    <td class="score-col"><span class="score-pill">25</span></td>
+                  </tr>
+                  <tr>
+                    <td class="crit-name">4. ความคิดสร้างสรรค์</td>
+                    <td>มุมมองที่เป็นเอกลักษณ์และสื่อความรู้สึกได้ดี</td>
+                    <td class="score-col"><span class="score-pill">20</span></td>
+                  </tr>
+                  <tr class="criteria-total-row">
+                    <td colspan="2">รวมคะแนนทั้งหมด</td>
+                    <td class="score-col"><span class="score-pill total">100</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ส่วนแสดงรางวัลและเกียรติบัตร (เปิด/ปิด และแก้ไขได้จากหลังบ้าน) -->
+          <div id="awardsDisplayBox" class="clause-block awards-box" style="display:none;">
+            <h4 id="displayAwardsTitle">ข้อ 3. รางวัลและเกียรติบัตรการแข่งขัน</h4>
+            <ul id="displayAwardsList"></ul>
+          </div>
+
+          <div class="contact-strip">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span id="displayContactInfo">ติดต่อสอบถามรายละเอียดเพิ่มเติม: กลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนวชิรธรรมสาธิต | คุณครูสุธิตา ศรียางนอก (0623471192) • คุณครูสีวลี ยืนยาว (0990499597)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 1.5: หน้าแบบฟอร์มใบสมัครเข้าร่วมการแข่งขัน (แยกหน้าชัดเจน ไม่ซ้ำกับหน้าแรก) ==================== -->
+  <section id="viewRegister" class="view-panel">
+    <div class="section" id="registerSection">
+      <div class="container">
+        <div class="section-title-bar">
+          <h2 id="displayFormSecTitle">แบบฟอร์มใบสมัครเข้าร่วมการแข่งขัน</h2>
+          <p id="displayFormSecDesc">กรุณากรอกข้อมูลด้วยตัวสะกดที่ถูกต้องครบถ้วน เพื่อใช้เป็นข้อมูลทะเบียนผู้เข้าแข่งขันและการจัดทำเกียรติบัตร</p>
+        </div>
+
+        <!-- กรณีปิดรับสมัคร -->
+        <div id="closedNoticeBox" class="document-card" style="display:none; text-align:center; padding:2.5rem; margin-bottom:2rem;">
+          <h3 id="displayClosedTitle" style="font-size:1.25rem; color:var(--gov-green-900); margin-bottom:0.4rem;">ประกาศปิดรับสมัครทางระบบออนไลน์</h3>
+          <p id="displayClosedDesc" style="color:var(--text-muted); margin-bottom:1.2rem;">สิ้นสุดระยะเวลารับสมัครออนไลน์ (ปิดรับสมัครวันที่ 8 มกราคม 2570 เวลา 16.00 น.) สถานศึกษาที่ลงทะเบียนไว้สามารถตรวจสอบรายชื่อได้ที่เมนูตรวจสอบรายชื่อผู้สมัคร</p>
+          <button type="button" class="btn btn-outline" onclick="switchView('lookup')">ตรวจสอบรายชื่อผู้สมัคร</button>
+        </div>
+
+        <!-- ตัวฟอร์มใบสมัครทางการ -->
+        <form id="registrationForm" class="form-wrapper" onsubmit="handleRegistrationSubmit(event)">
+          <div class="form-doc-heading">
+            <img src="logo.png" alt="ตราโรงเรียนวชิรธรรมสาธิต" class="form-doc-logo js-school-logo" />
+            <h3 id="displayFormDocTitle">ใบสมัครการประกวดวาดภาพระบายสี งานเปิดบ้านวิชาการ (Open House)</h3>
+            <p id="displayFormDocSub">กลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนวชิรธรรมสาธิต</p>
+          </div>
+
+          <!-- ส่วนที่ 1: เลือกระดับชั้น -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="part-label">ส่วนที่ 1</span> ประเภทและระดับชั้นที่ประสงค์สมัครเข้าแข่งขัน <span class="req">*</span>
+            </div>
+
+            <input type="hidden" id="selectedLevel" name="level" value="primary" />
+
+            <div class="level-selector">
+              <button type="button" id="optPrimary" class="level-option selected-primary" onclick="setFormLevel('primary')">
+                <div class="opt-header">
+                  <span class="opt-title" id="optPrimaryTitle">ระดับประถมศึกษา (ป.4 – ป.6)</span>
+                  <span class="formal-tag pink" id="optPrimaryBadge">ประเภทคู่ (2 คน)</span>
+                </div>
+                <div class="opt-meta" id="optPrimaryMeta">สีไม้ หรือ สีชอล์กน้ำมัน • กระดาษวาดเขียน 100 ปอนด์ A3</div>
+              </button>
+
+              <button type="button" id="optJunior" class="level-option" onclick="setFormLevel('junior')">
+                <div class="opt-header">
+                  <span class="opt-title" id="optJuniorTitle">ระดับมัธยมศึกษาตอนต้น (ม.1 – ม.3)</span>
+                  <span class="formal-tag green" id="optJuniorBadge">ประเภทเดี่ยว (1 คน)</span>
+                </div>
+                <div class="opt-meta" id="optJuniorMeta">สีโปสเตอร์ (Poster Color) • กระดาษวาดเขียน 100 ปอนด์ A3</div>
+              </button>
+            </div>
+
+            <div id="selectedLevelSummary" class="summary-notice" style="display:none;"></div>
+          </div>
+
+          <!-- ส่วนที่ 2: ข้อมูลสถานศึกษา -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="part-label">ส่วนที่ 2</span> ข้อมูลสถานศึกษาต้นสังกัด
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="schoolName">ชื่อสถานศึกษา / โรงเรียน <span class="req">*</span></label>
+                <input type="text" id="schoolName" class="form-control" placeholder="ระบุชื่อโรงเรียนเต็ม เช่น โรงเรียนวชิรธรรมสาธิต" required />
+              </div>
+              <div class="form-group">
+                <label for="schoolAffiliation">หน่วยงานต้นสังกัด <span class="req">*</span></label>
+                <select id="schoolAffiliation" class="form-control" required>
+                  <option value="สพฐ.">สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน (สพฐ.)</option>
+                  <option value="กทม.">สำนักการศึกษา กรุงเทพมหานคร (กทม.)</option>
+                  <option value="สช.">สำนักงานคณะกรรมการส่งเสริมการศึกษาเอกชน (สช.)</option>
+                  <option value="อปท.">องค์กรปกครองส่วนท้องถิ่น (อปท.)</option>
+                  <option value="สาธิต/อว.">โรงเรียนสาธิต สังกัดกระทรวง อว.</option>
+                  <option value="อื่นๆ">หน่วยงานสังกัดอื่นๆ</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="schoolProvince">จังหวัด / เขตพื้นที่ <span class="req">*</span></label>
+                <input type="text" id="schoolProvince" class="form-control" placeholder="เช่น กรุงเทพมหานคร (เขตพระโขนง)" required />
+              </div>
+              <div class="form-group" id="teamNameGroup">
+                <label for="teamName">ชื่อทีมผู้เข้าแข่งขัน (ประเภททีมคู่) <span class="req">*</span></label>
+                <input type="text" id="teamName" class="form-control" placeholder="ระบุชื่อทีม" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- ส่วนที่ 3: ข้อมูลนักเรียน -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="part-label">ส่วนที่ 3</span>
+              <span id="studentSectionTitle">ข้อมูลนักเรียนผู้เข้าแข่งขัน (ประเภททีมคู่ จำนวน 2 คน)</span>
+            </div>
+
+            <!-- นักเรียนคนที่ 1 -->
+            <div class="student-subcard" id="student1Card">
+              <h4 id="student1Heading">ผู้เข้าแข่งขันคนที่ 1</h4>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="s1Prefix">คำนำหน้าชื่อ <span class="req">*</span></label>
+                  <select id="s1Prefix" class="form-control" required>
+                    <option value="เด็กชาย">เด็กชาย</option>
+                    <option value="เด็กหญิง">เด็กหญิง</option>
+                    <option value="นาย">นาย</option>
+                    <option value="นางสาว">นางสาว</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="s1Name">ชื่อ – นามสกุล (ไม่ต้องระบุคำนำหน้าซ้ำ) <span class="req">*</span></label>
+                  <input type="text" id="s1Name" class="form-control" placeholder="ระบุชื่อและนามสกุลภาษาไทย" required />
+                </div>
+                <div class="form-group">
+                  <label for="s1Grade">ระดับชั้นเรียน <span class="req">*</span></label>
+                  <select id="s1Grade" class="form-control" required></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- นักเรียนคนที่ 2 -->
+            <div class="student-subcard" id="student2Card">
+              <h4>ผู้เข้าแข่งขันคนที่ 2 (ร่วมทีมเดียวกัน)</h4>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="s2Prefix">คำนำหน้าชื่อ <span class="req">*</span></label>
+                  <select id="s2Prefix" class="form-control">
+                    <option value="เด็กชาย">เด็กชาย</option>
+                    <option value="เด็กหญิง">เด็กหญิง</option>
+                    <option value="นาย">นาย</option>
+                    <option value="นางสาว">นางสาว</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="s2Name">ชื่อ – นามสกุล (ไม่ต้องระบุคำนำหน้าซ้ำ) <span class="req">*</span></label>
+                  <input type="text" id="s2Name" class="form-control" placeholder="ระบุชื่อและนามสกุลภาษาไทย" required />
+                </div>
+                <div class="form-group">
+                  <label for="s2Grade">ระดับชั้นเรียน <span class="req">*</span></label>
+                  <select id="s2Grade" class="form-control"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ส่วนที่ 4: ข้อมูลครูผู้ฝึกสอน -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="part-label">ส่วนที่ 4</span> ข้อมูลครูผู้ฝึกสอน / ผู้ประสานงาน
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="teacherName">คำนำหน้า และ ชื่อ – นามสกุล ครูผู้ฝึกสอน <span class="req">*</span></label>
+                <input type="text" id="teacherName" class="form-control" placeholder="เช่น นายสมชาย ใจดี / นางสาวกมลวรรณ รักศิลป์" required />
+              </div>
+              <div class="form-group">
+                <label for="teacherPhone">หมายเลขโทรศัพท์ติดต่อราชการ / มือถือ <span class="req">*</span></label>
+                <input type="tel" id="teacherPhone" class="form-control" placeholder="เช่น 081-234-5678" required />
+              </div>
+              <div class="form-group">
+                <label for="teacherLine">Line ID (สำหรับประสานงาน)</label>
+                <input type="text" id="teacherLine" class="form-control" placeholder="ระบุ Line ID (ถ้ามี)" />
+              </div>
+              <div class="form-group">
+                <label for="teacherEmail">ไปรษณีย์อิเล็กทรอนิกส์ (E-mail)</label>
+                <input type="email" id="teacherEmail" class="form-control" placeholder="example@school.ac.th" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ส่วนที่ 5: เอกสารแนบ -->
+          <div class="form-section" id="formAttachmentSection">
+            <div class="form-section-title">
+              <span class="part-label">ส่วนที่ 5</span> เอกสารหลักฐานประกอบการสมัคร
+            </div>
+            <p id="docReqLabel" style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:0.75rem;">
+              แนบไฟล์สำเนาบัตรประจำตัวนักเรียน หรือหนังสือรับรองการเป็นนักเรียนจากสถานศึกษา (สามารถแนบในระบบหรือนำฉบับจริงมายื่นในวันลงทะเบียน)
+            </p>
+
+            <div class="upload-zone" onclick="document.getElementById('docFile').click()">
+              <input type="file" id="docFile" accept="image/*,.pdf,application/pdf" style="display:none;" onchange="handleFileSelect(event)" />
+              <svg class="icon-svg" style="width:28px;height:28px;margin:0 auto 0.4rem;display:block;color:var(--gov-green-800);" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p style="font-family:'Prompt',sans-serif; font-weight:600; font-size:0.93rem; color:var(--text-primary);">คลิกเพื่อเลือกไฟล์เอกสารประกอบการสมัคร</p>
+              <p style="font-size:0.82rem; color:var(--text-muted);">รองรับไฟล์เอกสาร PDF หรือรูปภาพ JPG, PNG (ขนาดไฟล์ไม่เกิน 4 MB)</p>
+            </div>
+
+            <div id="filePreviewBox" class="file-preview" style="display:none;">
+              <span id="filePreviewName" style="font-weight:600; overflow:hidden; text-overflow:ellipsis;"></span>
+              <button type="button" class="btn btn-sm btn-danger" onclick="clearSelectedFile()">ยกเลิกไฟล์</button>
+            </div>
+
+            <div class="form-group" style="margin-top:1rem;">
+              <label for="remarkNote">หมายเหตุ / ข้อมูลแจ้งเจ้าหน้าที่เพิ่มเติม (ถ้ามี)</label>
+              <input type="text" id="remarkNote" class="form-control" placeholder="ระบุรายละเอียดเพิ่มเติม เช่น รายชื่อครูผู้ฝึกสอนร่วม" />
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding-top:0.5rem;">
+            <p id="displayFormConfirmNote" style="font-size:0.86rem; color:var(--text-secondary);">
+              ข้าพเจ้าขอรับรองว่าข้อมูลข้างต้นเป็นความจริงและผู้สมัครมีคุณสมบัติถูกต้องตามระเบียบการแข่งขัน
+            </p>
+            <button type="submit" id="submitRegBtn" class="btn btn-green" style="min-width:240px; font-size:0.98rem;">
+              ยืนยันการส่งใบสมัครเข้าแข่งขัน
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: ตรวจสอบรายชื่อผู้สมัคร ==================== -->
+  <section id="viewLookup" class="view-panel">
+    <div class="container">
+      <div class="lookup-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; border-bottom:1px solid var(--border-default); padding-bottom:1rem; margin-bottom:1.25rem;">
+          <div>
+            <h2 style="font-size:1.3rem; font-weight:700; color:var(--gov-green-900);">ตรวจสอบรายชื่อและสถานะการรับสมัคร</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem;">ค้นหาข้อมูลจากรหัสประจำตัวผู้สมัคร ชื่อสถานศึกษา ชื่อทีม หรือชื่อนักเรียน (สงวนข้อมูลส่วนบุคคลตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล)</p>
+          </div>
+          <button type="button" class="btn btn-green btn-sm" onclick="goToRegister()">กรอกใบสมัครเพิ่มเติม</button>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="publicSearchInput" class="form-control" placeholder="ระบุชื่อโรงเรียน, ชื่อ-นามสกุลนักเรียน, ชื่อทีม หรือรหัสสมัคร (WT-...)" oninput="renderPublicLookup()" />
+          <select id="publicFilterLevel" class="form-control" style="max-width:290px;" onchange="renderPublicLookup()">
+            <option value="all">แสดงทุกระดับชั้น</option>
+            <option value="primary" id="publicOptPrimary">ระดับประถมศึกษา ป.4–ป.6</option>
+            <option value="junior" id="publicOptJunior">ระดับมัธยมศึกษาตอนต้น ม.1–ม.3</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>รหัสทะเบียน</th>
+                <th>ระดับชั้น / ประเภท</th>
+                <th>สถานศึกษาต้นสังกัด</th>
+                <th>ชื่อทีม / รายชื่อผู้เข้าแข่งขัน</th>
+                <th>ผลการตรวจสอบสิทธิ์</th>
+                <th id="publicCertColHead" style="display:none;">เกียรติบัตร</th>
+              </tr>
+            </thead>
+            <tbody id="publicLookupTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2.5: ประกาศผลการแข่งขันอย่างเป็นทางการ ==================== -->
+  <section id="viewResults" class="view-panel">
+    <div class="container">
+      <div class="lookup-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; border-bottom:2px solid var(--gov-green-800); padding-bottom:1rem; margin-bottom:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.9rem;">
+            <img src="logo.png" alt="ตราโรงเรียน" class="js-school-logo" style="width:56px; height:56px; object-fit:contain;" />
+            <div>
+              <h2 style="font-size:1.35rem; font-weight:700; color:var(--gov-green-900);">ประกาศผลการแข่งขันประกวดวาดภาพระบายสี</h2>
+              <p id="resultsSubTitle" style="color:var(--text-secondary); font-size:0.9rem;">งานเปิดบ้านวิชาการ (Open House) โรงเรียนวชิรธรรมสาธิต</p>
+            </div>
+          </div>
+          <button type="button" id="btnPrintOfficialResults" class="btn btn-outline btn-sm" style="display:none;" onclick="printOfficialResultsSheet()">
+            พิมพ์ประกาศผลการแข่งขัน
+          </button>
+        </div>
+
+        <!-- กรณีเจ้าหน้าที่ยังไม่เปิดประกาศผล -->
+        <div id="resultsPendingBox" style="text-align:center; padding:2.8rem 1.5rem; background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:var(--radius-sm);">
+          <h3 style="font-size:1.18rem; color:var(--gov-green-900); margin-bottom:0.45rem;">อยู่ระหว่างดำเนินการแข่งขันและพิจารณาตัดสินผล</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem; max-width:560px; margin:0 auto 1.2rem;">
+            คณะกรรมการจัดการแข่งขันจะประกาศผลการตัดสินอย่างเป็นทางการผ่านหน้านี้ภายหลังเสร็จสิ้นการพิจารณาตัดสิน
+          </p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchView('lookup')">ตรวจสอบรายชื่อผู้มีสิทธิ์เข้าแข่งขัน</button>
+        </div>
+
+        <!-- กรณีเปิดประกาศผลอย่างเป็นทางการแล้ว -->
+        <div id="resultsPublishedContainer" style="display:none;">
+          <div style="margin-bottom:2rem;">
+            <div class="section-title-bar" style="border-left-color:var(--gov-pink-700); margin-bottom:0.9rem;">
+              <h3 id="resCat1Heading" style="font-size:1.15rem; color:var(--gov-green-900);">ผลการแข่งขัน ประเภทที่ 1 : ระดับประถมศึกษา (ป.4 – ป.6)</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>รางวัลที่ได้รับ</th>
+                    <th>รหัสทะเบียน</th>
+                    <th>สถานศึกษาต้นสังกัด</th>
+                    <th>ชื่อทีม / ผู้เข้าแข่งขัน</th>
+                    <th>ครูผู้ฝึกสอน</th>
+                    <th>เกียรติบัตร</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsCat1Tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-title-bar" style="margin-bottom:0.9rem;">
+              <h3 id="resCat2Heading" style="font-size:1.15rem; color:var(--gov-green-900);">ผลการแข่งขัน ประเภทที่ 2 : ระดับมัธยมศึกษาตอนต้น (ม.1 – ม.3)</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>รางวัลที่ได้รับ</th>
+                    <th>รหัสทะเบียน</th>
+                    <th>สถานศึกษาต้นสังกัด</th>
+                    <th>ผู้เข้าแข่งขัน</th>
+                    <th>ครูผู้ฝึกสอน</th>
+                    <th>เกียรติบัตร</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsCat2Tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: ระบบเจ้าหน้าที่ผู้จัดการแข่งขัน (ADMIN) ==================== -->
+  <section id="viewAdmin" class="view-panel">
+    <div class="container" style="padding-top:1.5rem; padding-bottom:2rem;">
+
+      <!-- กล่องเข้าสู่ระบบเจ้าหน้าที่ -->
+      <div id="adminLoginBox" class="lookup-card" style="max-width:460px; margin:2rem auto;">
+        <div style="text-align:center; border-bottom:1px solid var(--border-light); padding-bottom:1rem; margin-bottom:1.25rem;">
+          <img src="logo.png" alt="ตราโรงเรียนวชิรธรรมสาธิต" class="form-doc-logo js-school-logo" />
+          <h2 style="font-size:1.22rem; color:var(--gov-green-900);">ระบบเจ้าหน้าที่และคณะกรรมการจัดการแข่งขัน</h2>
+          <p style="font-size:0.86rem; color:var(--text-muted);">กลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนวชิรธรรมสาธิต</p>
+        </div>
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group" style="margin-bottom:1.1rem;">
+            <label for="adminPassInput">รหัสผ่านสำหรับเจ้าหน้าที่</label>
+            <input type="password" id="adminPassInput" class="form-control" placeholder="กรอกรหัสผ่านผู้ดูแลระบบ" required />
+          </div>
+          <button type="submit" id="adminLoginSubmitBtn" class="btn btn-green" style="width:100%;">เข้าสู่ระบบจัดการข้อมูล</button>
+        </form>
+        <p style="margin-top:0.9rem; font-size:0.8rem; color:var(--text-muted); text-align:center;">
+          รหัสผ่านเริ่มต้นสำหรับผู้ดูแลระบบ: <code>wtart2026</code>
+        </p>
+      </div>
+
+      <!-- แผงควบคุมหลังเข้าสู่ระบบ -->
+      <div id="adminDashboardBox" style="display:none;">
+        <div class="document-card" style="margin-bottom:1.25rem; padding:1.25rem 1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div>
+              <h2 style="font-size:1.3rem; font-weight:700; color:var(--gov-green-900);">ระบบบริหารจัดการข้อมูลและเนื้อหาเว็บไซต์ (Admin &amp; CMS)</h2>
+              <p style="font-size:0.86rem; color:var(--text-muted);" id="syncStatusIndicator">กำลังตรวจสอบสถานะฐานข้อมูล...</p>
+            </div>
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchView('home')">ดูหน้าบ้านจริง</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="refreshAllData(true)">ดึงข้อมูลล่าสุด</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="adminLogout()">ออกจากระบบ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- สรุปสถิติ -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">จำนวนใบสมัครทั้งหมด</div>
+            <div class="stat-val" id="statTotal">0 รายการ</div>
+          </div>
+          <div class="stat-card" style="border-top-color:var(--gov-pink-700);">
+            <div class="stat-label" id="statLabelCat1">ประเภทที่ 1 (ประถม ป.4–6)</div>
+            <div class="stat-val" id="statPrimary">0 ทีม</div>
+          </div>
+          <div class="stat-card" style="border-top-color:var(--gov-green-700);">
+            <div class="stat-label" id="statLabelCat2">ประเภทที่ 2 (มัธยม ม.1–3)</div>
+            <div class="stat-val" id="statJunior">0 คน</div>
+          </div>
+          <div class="stat-card" style="border-top-color:var(--gov-gold-500);">
+            <div class="stat-label">สถานศึกษาที่ส่งเข้าแข่งขัน</div>
+            <div class="stat-val" id="statSchools">0 แห่ง</div>
+          </div>
+        </div>
+
+        <!-- แท็บจัดการระบบ -->
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" id="tabBtnList" onclick="switchAdminTab('list')">1. ทะเบียนผู้สมัคร &amp; Excel</button>
+          <button type="button" class="admin-tab-btn" id="tabBtnJudging" onclick="switchAdminTab('judging')">2. ตัดสินคะแนน &amp; ประกาศผล</button>
+          <button type="button" class="admin-tab-btn" id="tabBtnCert" onclick="switchAdminTab('cert')">3. เกียรติบัตรอัตโนมัติ (E-Cert)</button>
+          <button type="button" class="admin-tab-btn" id="tabBtnSettings" onclick="switchAdminTab('settings')">4. แก้ไขหน้าบ้าน &amp; โควตา (CMS)</button>
+          <button type="button" class="admin-tab-btn" id="tabBtnQrPdf" onclick="switchAdminTab('qrpdf')">5. QR Code &amp; ไฟล์ระเบียบการ PDF</button>
+          <button type="button" class="admin-tab-btn" id="tabBtnCloud" onclick="switchAdminTab('cloud')">6. ฐานข้อมูลสำรอง</button>
+        </div>
+
+        <!-- แท็บ 1: ทะเบียนรายชื่อ -->
+        <div id="adminTabList">
+          <div class="document-card" style="padding:1.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.15rem;">
+              <div style="display:flex; gap:0.65rem; flex-wrap:wrap; flex:1;">
+                <input type="text" id="adminSearchInput" class="form-control" style="max-width:280px;" placeholder="ค้นหาชื่อ, โรงเรียน, เบอร์โทร..." oninput="renderAdminTable()" />
+                <select id="adminFilterLevel" class="form-control" style="max-width:250px;" onchange="renderAdminTable()">
+                  <option value="all">ทุกระดับชั้น</option>
+                  <option value="primary" id="adminOptPrimary">ประถมศึกษา ป.4–6</option>
+                  <option value="junior" id="adminOptJunior">มัธยมศึกษา ม.1–3</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-green btn-sm" onclick="exportToExcel()">ส่งออกไฟล์ Excel (.xlsx)</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="exportToCSV()">ส่งออกไฟล์ CSV</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="printAttendanceSheet()">พิมพ์ใบลงทะเบียนหน้างาน</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="addSampleData()">เพิ่มข้อมูลจำลองสำหรับทดสอบ</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>รหัสทะเบียน</th>
+                    <th>ระดับชั้น</th>
+                    <th>สถานศึกษา</th>
+                    <th>ชื่อทีม / ผู้เข้าแข่งขัน</th>
+                    <th>ครูผู้ฝึกสอน</th>
+                    <th>หลักฐาน</th>
+                    <th>สถานะการอนุมัติ</th>
+                    <th>ดำเนินการ</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTableTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== แท็บ 2: ตัดสินคะแนน & ประกาศผล ==================== -->
+        <div id="adminTabJudging" style="display:none;">
+          <div class="document-card" style="padding:1.5rem;">
+            <div class="doc-header">
+              <h3>ระบบบันทึกคะแนนกรรมการ จัดอันดับรางวัล และประกาศผลการแข่งขัน</h3>
+              <span>รองรับการพิมพ์ใบให้คะแนนกรรมการ (Score Sheet) และเปิดแสดงหน้าประกาศผล</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding:1rem; background:var(--gov-green-50); border:1px solid #cce7dc; border-radius:var(--radius-sm); margin-bottom:1.25rem;">
+              <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                <label for="judgingPublishSelect" style="font-family:'Prompt',sans-serif; font-weight:700; font-size:0.9rem; color:var(--gov-green-900);">
+                  สถานะหน้า "ประกาศผลการแข่งขัน" บนหน้าบ้าน:
+                </label>
+                <select id="judgingPublishSelect" class="form-control" style="width:auto; min-width:260px;" onchange="togglePublishResultsStatus(this.value)">
+                  <option value="hide">ปิดซ่อนผลไว้ก่อน (อยู่ระหว่างการตัดสิน)</option>
+                  <option value="show">เปิดประกาศผลการแข่งขันอย่างเป็นทางการบนหน้าเว็บ</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchView('results')">ดูหน้าประกาศผลจริง</button>
+                <button type="button" class="btn btn-green btn-sm" onclick="saveAllJudgingScores()">บันทึกคะแนนและผลรางวัลทั้งหมด</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+              <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <select id="judgingFilterLevel" class="form-control" style="width:auto; min-width:240px;" onchange="renderJudgingTable()">
+                  <option value="primary">ประเภทที่ 1 : ประถมศึกษา ป.4–6</option>
+                  <option value="junior">ประเภทที่ 2 : มัธยมศึกษาตอนต้น ม.1–3</option>
+                  <option value="all">แสดงรวมทุกประเภท</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" onclick="autoCalculateMedalsAndRanks()">จัดระดับเหรียญและเรียงตามคะแนนอัตโนมัติ</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <label style="font-size:0.84rem; display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
+                  <input type="checkbox" id="blindScoreSheetChk" checked />
+                  ซ่อนชื่อโรงเรียนในใบกรรมการ (Blind Judging)
+                </label>
+                <button type="button" class="btn btn-outline btn-sm" onclick="printJudgeScoreSheet()">พิมพ์ใบให้คะแนนกรรมการ (A4)</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>รหัส</th>
+                    <th>ผู้เข้าแข่งขัน / โรงเรียน</th>
+                    <th>ความสอดคล้องหัวข้อ<br/><small>(30)</small></th>
+                    <th>องค์ประกอบศิลป์<br/><small>(25)</small></th>
+                    <th>การใช้สี/เทคนิค<br/><small>(25)</small></th>
+                    <th>ความคิดสร้างสรรค์<br/><small>(20)</small></th>
+                    <th>รวม<br/><small>(100)</small></th>
+                    <th>รางวัลหลัก</th>
+                    <th>ระดับเหรียญ</th>
+                  </tr>
+                </thead>
+                <tbody id="judgingTableTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== แท็บ 3: เกียรติบัตรอัตโนมัติ (E-CERTIFICATE) ==================== -->
+        <div id="adminTabCert" style="display:none;">
+          <div class="document-card" style="padding:1.5rem; margin-bottom:1.25rem;">
+            <div class="doc-header">
+              <h3>ตั้งค่ารูปแบบเกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate A4 แนวนอน)</h3>
+              <span>ออกเกียรติบัตรแยกใบสำหรับนักเรียนคนที่ 1, นักเรียนคนที่ 2 และครูผู้ฝึกสอนโดยอัตโนมัติ</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="setCertPublicDownload">สิทธิ์การดาวน์โหลดเกียรติบัตรจากหน้าบ้าน</label>
+                <select id="setCertPublicDownload" class="form-control">
+                  <option value="disable">ปิดไว้ก่อน (เฉพาะเจ้าหน้าที่กดออกเกียรติบัตรในหลังบ้าน)</option>
+                  <option value="enable">เปิดให้ผู้สมัครที่ยืนยันสิทธิ์แล้ว ดาวน์โหลดเกียรติบัตรเองได้</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="setCertPrefix">อักษรย่อเลขทะเบียนเกียรติบัตร (มุมขวาบน)</label>
+                <input type="text" id="setCertPrefix" class="form-control" placeholder="เช่น ว.ธ.วิชาการ 2570" />
+              </div>
+              <div class="form-group">
+                <label for="setCertHeaderOrg">บรรทัดชื่อสถานศึกษาบนเกียรติบัตร</label>
+                <input type="text" id="setCertHeaderOrg" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="setCertIntroLine">ข้อความมอบเกียรติบัตร</label>
+                <input type="text" id="setCertIntroLine" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="setCertEventLine">ชื่องานโครงการบนเกียรติบัตร</label>
+                <input type="text" id="setCertEventLine" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="setCertDateLine">ข้อความวันที่มอบเกียรติบัตร</label>
+                <input type="text" id="setCertDateLine" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="setCertSignerName">ชื่อ-นามสกุล ผู้บริหารผู้ลงนาม</label>
+                <input type="text" id="setCertSignerName" class="form-control" placeholder="เช่น (นาย/นาง........................................)" />
+              </div>
+              <div class="form-group">
+                <label for="setCertSignerTitle">ตำแหน่งผู้ลงนาม</label>
+                <input type="text" id="setCertSignerTitle" class="form-control" />
+              </div>
+              <div class="form-group full-width">
+                <label>รูปลายเซ็นผู้บริหาร (ไฟล์ PNG พื้นใส - ไม่บังคับ)</label>
+                <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                  <input type="file" id="certSigUpload" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="handleCertSignatureUpload(event)" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('certSigUpload').click()">อัปโหลดรูปลายเซ็น</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="clearCertSignature()">ลบรูปลายเซ็น</button>
+                  <span id="certSigStatusText" style="font-size:0.84rem; color:var(--text-muted);">ยังไม่ได้แนบรูปลายเซ็น</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:1.2rem;">
+              <button type="button" class="btn btn-green" onclick="saveCertTemplateSettings()">บันทึกตั้งค่าเกียรติบัตร</button>
+              <button type="button" class="btn btn-outline" onclick="previewSampleCertificate()">ดูตัวอย่างเกียรติบัตร</button>
+            </div>
+          </div>
+
+          <div class="document-card" style="padding:1.5rem;">
+            <h4 style="font-size:1.05rem; color:var(--gov-green-900); margin-bottom:0.85rem;">รายชื่อสำหรับออกเกียรติบัตรรายบุคคล</h4>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>รหัส</th>
+                    <th>สถานศึกษา</th>
+                    <th>รายชื่อผู้เข้าแข่งขัน &amp; ครูผู้ฝึกสอน</th>
+                    <th>ผลรางวัล</th>
+                    <th>พิมพ์ / ดาวน์โหลดเกียรติบัตร</th>
+                  </tr>
+                </thead>
+                <tbody id="certListTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== แท็บ 5: QR CODE & ไฟล์ระเบียบการ PDF ==================== -->
+        <div id="adminTabQrPdf" style="display:none;">
+          <div class="rules-two-col">
+            <!-- กล่องซ้าย: สร้าง QR Code แปะโปสเตอร์ -->
+            <div class="document-card" style="padding:1.5rem;">
+              <div class="doc-header">
+                <h3>สร้าง QR Code ประชาสัมพันธ์ (พร้อมตราโรงเรียน)</h3>
+              </div>
+              <div class="form-group" style="margin-bottom:0.85rem;">
+                <label for="qrTargetUrl">ลิงก์เว็บไซต์ปลายทางของ QR Code</label>
+                <input type="url" id="qrTargetUrl" class="form-control" value="https://art-wts2026.netlify.app" oninput="renderPosterQrCode()" />
+              </div>
+              <div class="form-group" style="margin-bottom:0.85rem;">
+                <label for="qrPosterTitle">ข้อความหัวป้าย QR Code (สำหรับแบบป้ายโปสเตอร์)</label>
+                <input type="text" id="qrPosterTitle" class="form-control" value="สแกนสมัครประกวดวาดภาพ Open House" oninput="renderPosterQrCode()" />
+              </div>
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label for="qrPosterSub">ข้อความท้ายป้าย QR Code</label>
+                <input type="text" id="qrPosterSub" class="form-control" value="โรงเรียนวชิรธรรมสาธิต" oninput="renderPosterQrCode()" />
+              </div>
+
+              <div class="qr-preview-card">
+                <canvas id="qrPosterCanvas" width="900" height="1080"></canvas>
+                <div style="display:flex; justify-content:center; gap:0.6rem; flex-wrap:wrap; margin-top:1rem;">
+                  <button type="button" class="btn btn-green btn-sm" onclick="downloadQrImage('poster')">ดาวน์โหลดป้าย QR เต็ม (.PNG)</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="downloadQrImage('clean')">ดาวน์โหลดเฉพาะตัว QR ตราโรงเรียน (.PNG)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- กล่องขวา: อัปโหลดไฟล์ PDF หนังสือเชิญ / ระเบียบการ -->
+            <div class="document-card" style="padding:1.5rem;">
+              <div class="doc-header">
+                <h3>ไฟล์เอกสารระเบียบการ / หนังสือเชิญ (PDF หน้าเว็บ)</h3>
+              </div>
+              <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1rem;">
+                เมื่ออัปโหลดไฟล์ PDF หรือใส่ลิงก์ Google Drive ด้านล่าง บนหน้าแรกของเว็บไซต์จะแสดงปุ่ม <strong>"ดาวน์โหลดหนังสือเชิญ / ระเบียบการ (PDF)"</strong> ให้โรงเรียนต่างๆ กดดาวน์โหลดไปใช้แนบเรื่องขออนุมัติส่งนักเรียนเข้าแข่งขันได้ทันที
+              </p>
+
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label for="setRegPdfLabel">ข้อความบนปุ่มดาวน์โหลดหน้าเว็บ</label>
+                <input type="text" id="setRegPdfLabel" class="form-control" value="ดาวน์โหลดหนังสือเชิญ / ระเบียบการ (PDF)" />
+              </div>
+
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label>วิธีที่ 1 : อัปโหลดไฟล์ PDF ขึ้นระบบคลาวด์ของเว็บโดยตรง (ไม่เกิน 4 MB)</label>
+                <div class="upload-zone" style="padding:1.1rem;" onclick="document.getElementById('regPdfFileInput').click()">
+                  <input type="file" id="regPdfFileInput" accept=".pdf,application/pdf" style="display:none;" onchange="handleUploadRegulationPdf(event)" />
+                  <p style="font-family:'Prompt',sans-serif; font-weight:600; font-size:0.9rem;">คลิกเพื่อเลือกไฟล์ PDF ระเบียบการ / หนังสือเชิญ</p>
+                  <p id="regPdfUploadStatus" style="font-size:0.82rem; color:var(--text-muted); margin-top:0.2rem;">ยังไม่ได้อัปโหลดไฟล์ PDF ในระบบ</p>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:1.1rem;">
+                <label for="setRegPdfExternalUrl">วิธีที่ 2 : หรือวางลิงก์ไฟล์จาก Google Drive / เว็บโรงเรียน (กรณีไฟล์ใหญ่เกิน 4 MB)</label>
+                <input type="url" id="setRegPdfExternalUrl" class="form-control" placeholder="https://drive.google.com/file/d/..." />
+              </div>
+
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-green" onclick="saveRegulationPdfSettings()">บันทึกตั้งค่าปุ่มดาวน์โหลด PDF</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="removeRegulationPdf()">ลบไฟล์/ซ่อนปุ่มดาวน์โหลด</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== แท็บ 4: แก้ไขข้อมูลหน้าบ้านทั้งหมด (FULL CMS) ==================== -->
+        <div id="adminTabSettings" style="display:none;">
+          <form onsubmit="saveEventSettings(event)">
+
+            <!-- แถบปุ่มบันทึกแบบเกาะติดด้านบน -->
+            <div class="cms-sticky-bar">
+              <div>
+                <strong style="font-family:'Prompt',sans-serif; font-size:0.96rem; color:var(--gov-green-900); display:block;">
+                  ระบบแก้ไขข้อความหน้าบ้านทั้งหมด (แก้ไขได้ทุกจุดในหน้าแรก ประเภทการแข่งขัน ระเบียบการ และใบสมัคร)
+                </strong>
+                <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.45rem;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="jumpToCmsBox('cmsBox1')">1. หัวข้อ &amp; กำหนดการ</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="jumpToCmsBox('cmsBox2')">2. แบนเนอร์ &amp; หัวเว็บ</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="jumpToCmsBox('cmsBox3')">3. การ์ดประถม–มัธยม</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="jumpToCmsBox('cmsBox4')">4. ระเบียบการ ข้อ 1–2</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="jumpToCmsBox('cmsBox5')">5. ใบสมัคร &amp; ท้ายเว็บ</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCmsBoxes(true)">เปิดทุกหมวด</button>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetSettingsToDefault()">คืนค่าเริ่มต้น</button>
+                <button type="submit" id="saveCmsBtn" class="btn btn-green">บันทึกข้อมูลหน้าบ้านทั้งหมด</button>
+              </div>
+            </div>
+
+            <!-- หมวดที่ 1: หัวข้อการประกวด สถานะรับสมัคร และกำหนดการแข่งขัน -->
+            <div class="cms-section-box" id="cmsBox1">
+              <button type="button" class="cms-section-header" onclick="toggleCmsBox('cmsBox1')">
+                <span>หมวดที่ 1 : หัวข้อการประกวด สถานะเปิด-ปิดรับสมัคร และตารางกำหนดการ</span>
+                <span>▼</span>
+              </button>
+              <div class="cms-section-body">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="setTopicLabel">ป้ายกำกับเหนือหัวข้อการประกวด</label>
+                    <input type="text" id="setTopicLabel" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setRegOpen">สถานะการเปิดรับสมัคร</label>
+                    <select id="setRegOpen" class="form-control">
+                      <option value="open">เปิดรับสมัครออนไลน์ตามปกติ</option>
+                      <option value="closed">ปิดรับสมัครออนไลน์</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="setTopicMain">หัวข้อการประกวดหลัก (แสดงเด่นหน้าแรก) <span class="req">*</span></label>
+                    <input type="text" id="setTopicMain" class="form-control" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="setTopicPrimary">หัวข้อเฉพาะประเภทที่ 1 ประถม (เว้นว่างหากใช้หัวข้อหลัก)</label>
+                    <input type="text" id="setTopicPrimary" class="form-control" placeholder="ใช้หัวข้อหลักเดียวกัน" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setTopicJunior">หัวข้อเฉพาะประเภทที่ 2 มัธยม (เว้นว่างหากใช้หัวข้อหลัก)</label>
+                    <input type="text" id="setTopicJunior" class="form-control" placeholder="ใช้หัวข้อหลักเดียวกัน" />
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="setTopicSubNote">คำอธิบายย่อยใต้หัวข้อการประกวด (เว้นว่างให้ระบบสรุปอัตโนมัติได้)</label>
+                    <input type="text" id="setTopicSubNote" class="form-control" placeholder="เช่น ขนาดผลงาน กระดาษวาดเขียนขนาด A3 ทั้ง 2 ระดับชั้น..." />
+                  </div>
+
+                  <div class="cms-subdivider">ตารางกำหนดการจัดการแข่งขัน (กรอบขวามือหน้าแรก)</div>
+
+                  <div class="form-group">
+                    <label for="setScheduleHeading">หัวข้อตารางกำหนดการ</label>
+                    <input type="text" id="setScheduleHeading" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setDeadline">กำหนดปิดรับสมัคร</label>
+                    <input type="text" id="setDeadline" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCompDate">วันที่จัดการแข่งขัน</label>
+                    <input type="text" id="setCompDate" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCompTime">เวลาลงทะเบียน และเวลาแข่งขัน</label>
+                    <input type="text" id="setCompTime" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setVenue">สถานที่จัดการแข่งขัน</label>
+                    <input type="text" id="setVenue" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setScheduleNote">หมายเหตุท้ายตารางกำหนดการ</label>
+                    <input type="text" id="setScheduleNote" class="form-control" />
+                  </div>
+
+                  <div class="cms-subdivider">กำหนดโควตาการรับสมัคร (ใส่เลข 0 หากไม่จำกัดจำนวน)</div>
+
+                  <div class="form-group">
+                    <label for="setQuotaMaxCat1">จำนวนรับสมัครรวมสูงสุด : ประเภทที่ 1 ประถม (จำนวนทีม)</label>
+                    <input type="number" min="0" id="setQuotaMaxCat1" class="form-control" placeholder="0 = ไม่จำกัดจำนวน" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setQuotaMaxCat2">จำนวนรับสมัครรวมสูงสุด : ประเภทที่ 2 มัธยม (จำนวนคน)</label>
+                    <input type="number" min="0" id="setQuotaMaxCat2" class="form-control" placeholder="0 = ไม่จำกัดจำนวน" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setQuotaPerSchoolCat1">โควตาต่อ 1 โรงเรียน : ประเภทที่ 1 ประถม (ทีม/โรงเรียน)</label>
+                    <input type="number" min="0" id="setQuotaPerSchoolCat1" class="form-control" placeholder="0 = ไม่จำกัดโควตาต่อโรงเรียน" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setQuotaPerSchoolCat2">โควตาต่อ 1 โรงเรียน : ประเภทที่ 2 มัธยม (คน/โรงเรียน)</label>
+                    <input type="number" min="0" id="setQuotaPerSchoolCat2" class="form-control" placeholder="0 = ไม่จำกัดโควตาต่อโรงเรียน" />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="setShowSeatCounter">การแสดงแถบจำนวนที่นั่งคงเหลือและโควตาบนการ์ดหน้าบ้าน</label>
+                    <select id="setShowSeatCounter" class="form-control">
+                      <option value="show">แสดงจำนวนผู้สมัครและที่นั่งคงเหลือบนหน้าบ้าน</option>
+                      <option value="hide">ซ่อนแถบตัวเลขที่นั่งบนหน้าบ้าน (แต่ระบบยังตรวจเช็คโควตาให้ตามปกติ)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- หมวดที่ 2: ส่วนหัวเว็บไซต์ ตราสัญลักษณ์ และข้อความแบนเนอร์หน้าแรก -->
+            <div class="cms-section-box" id="cmsBox2">
+              <button type="button" class="cms-section-header" onclick="toggleCmsBox('cmsBox2')">
+                <span>หมวดที่ 2 : ส่วนหัวเว็บไซต์ ตราสัญลักษณ์โรงเรียน และข้อความแบนเนอร์ประกาศหน้าแรก</span>
+                <span>▼</span>
+              </button>
+              <div class="cms-section-body">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="setTopSchool">แถบบนสุด (ชื่อโรงเรียน)</label>
+                    <input type="text" id="setTopSchool" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setTopDistrict">แถบบนสุด (เขตพื้นที่การศึกษา / ต้นสังกัด)</label>
+                    <input type="text" id="setTopDistrict" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setNavTitle">ชื่อระบบบนแถบเมนูหลัก (Navbar)</label>
+                    <input type="text" id="setNavTitle" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setNavSubtitle">ชื่อหน่วยงานใต้ชื่อระบบบนแถบเมนู</label>
+                    <input type="text" id="setNavSubtitle" class="form-control" />
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label>ตราสัญลักษณ์โรงเรียน / โลโก้งาน (แสดงทุกจุดบนเว็บและใบยืนยัน)</label>
+                    <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap; padding:0.75rem; border:1px solid var(--border-default); border-radius:4px; background:var(--bg-subtle);">
+                      <img src="logo.png" alt="ตัวอย่างตราปัจจุบัน" class="js-school-logo" style="width:54px; height:54px; object-fit:contain; background:#fff; padding:4px; border:1px solid var(--border-light);" />
+                      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <input type="file" id="cmsLogoUpload" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="handleCustomLogoUpload(event)" />
+                        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cmsLogoUpload').click()">อัปโหลดรูปตราสัญลักษณ์ใหม่</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="resetCustomLogo()">ใช้ตราโรงเรียนวชิรธรรมสาธิตเริ่มต้น</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>ภาพงานศิลปะพื้นหลังเว็บไซต์ (Soft Art Background)</label>
+                    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; padding:0.62rem; border:1.5px solid #e2e8f0; border-radius:13px; background:#fff;">
+                      <input type="file" id="cmsBgArtUpload" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="handleCustomArtBgUpload(event)" />
+                      <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cmsBgArtUpload').click()">เปลี่ยนรูปศิลปะพื้นหลัง</button>
+                      <button type="button" class="btn btn-outline btn-sm" onclick="resetCustomArtBg()">ใช้ภาพสีน้ำเริ่มต้น</button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="setArtBgSoftness">ความอ่อน–เข้มของภาพงานศิลปะพื้นหลัง</label>
+                    <select id="setArtBgSoftness" class="form-control">
+                      <option value="0.58">อ่อนละมุนมาก (พื้นขาวนวลเป็นหลัก)</option>
+                      <option value="0.34">นุ่มนวลกำลังดี (ค่าแนะนำ)</option>
+                      <option value="0.12">เห็นลวดลายภาพสีน้ำชัดเจน</option>
+                    </select>
+                  </div>
+
+                  <div class="cms-subdivider">ข้อความแบนเนอร์ประกาศหน้าแรก (Hero Banner)</div>
+
+                  <div class="form-group">
+                    <label for="setOpenBadgeText">ข้อความป้ายสถานะเมื่อเปิดรับสมัคร</label>
+                    <input type="text" id="setOpenBadgeText" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setEventTitle">ป้ายชื่องาน / ปีการศึกษา</label>
+                    <input type="text" id="setEventTitle" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setHeroKicker">บรรทัดประกาศเหนือหัวข้อใหญ่</label>
+                    <input type="text" id="setHeroKicker" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setHeroKickerSub">บรรทัดหน่วยงานรองใต้คำประกาศ</label>
+                    <input type="text" id="setHeroKickerSub" class="form-control" />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="setHeroMainTitle">หัวข้อใหญ่หน้าเว็บไซต์ (กด Enter เพื่อขึ้นบรรทัดใหม่ได้)</label>
+                    <textarea id="setHeroMainTitle" rows="2" class="form-control"></textarea>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="setHeroSubtitle">ข้อความเชิญชวน / รายละเอียดเกริ่นนำหน้าแรก</label>
+                    <textarea id="setHeroSubtitle" rows="2" class="form-control"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- หมวดที่ 3: รายละเอียดประเภทการแข่งขันที่ 1 และ 2 -->
+            <div class="cms-section-box" id="cmsBox3">
+              <button type="button" class="cms-section-header" onclick="toggleCmsBox('cmsBox3')">
+                <span>หมวดที่ 3 : รายละเอียดประเภทและระดับชั้นการแข่งขันทั้ง 2 ประเภท (รวมถึงตัวเลือกชั้นเรียนในฟอร์ม)</span>
+                <span>▼</span>
+              </button>
+              <div class="cms-section-body">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="setCatSecTitle">หัวข้อหมวดประเภทการแข่งขัน</label>
+                    <input type="text" id="setCatSecTitle" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCatSecDesc">คำอธิบายหมวดประเภทการแข่งขัน</label>
+                    <input type="text" id="setCatSecDesc" class="form-control" />
+                  </div>
+
+                  <!-- ประเภทที่ 1 -->
+                  <div class="cms-subdivider">การ์ดประเภทการแข่งขันที่ 1 (ค่าเริ่มต้น: ระดับประถมศึกษา ป.3 – ป.6)</div>
+                  <div class="form-group">
+                    <label for="setCat1Tag">ป้ายรหัสหมวดด้านบนการ์ดที่ 1</label>
+                    <input type="text" id="setCat1Tag" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat1Title">หัวข้อการ์ดที่ 1</label>
+                    <input type="text" id="setCat1Title" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat1ShortName">ชื่อย่อประเภทที่ 1 (แสดงในปุ่มเลือกฟอร์มและตาราง)</label>
+                    <input type="text" id="setCat1ShortName" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat1Subtitle">คำอธิบายย่อยใต้หัวข้อการ์ดที่ 1</label>
+                    <input type="text" id="setCat1Subtitle" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat1Eligibility">คุณสมบัติผู้สมัคร (ประเภทที่ 1)</label>
+                    <input type="text" id="setCat1Eligibility" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat1Mode">จำนวนช่องกรอกนักเรียนในฟอร์ม (ประเภทที่ 1)</label>
+                    <select id="setCat1Mode" class="form-control">
+                      <option value="team2">ประเภททีมคู่ (กรอกนักเรียน 2 คน + มีช่องชื่อทีม)</option>
+                      <option value="single1">ประเภทเดี่ยว (กรอกนักเรียน 1 คน)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat1FormatText">ข้อความรูปแบบการแข่งขัน (ประเภทที่ 1)</label>
+                    <input type="text" id="setCat1FormatText" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat1Technique">เทคนิคสีที่กำหนด (ประเภทที่ 1)</label>
+                    <input type="text" id="setCat1Technique" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat1PaperSize">ขนาดกระดาษ (ประเภทที่ 1)</label>
+                    <input type="text" id="setCat1PaperSize" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat1Grades">ตัวเลือกชั้นเรียนในฟอร์มประเภทที่ 1 (คั่นด้วยเครื่องหมายจุลภาค ,)</label>
+                    <input type="text" id="setCat1Grades" class="form-control" placeholder="ป.3, ป.4, ป.5, ป.6" />
+                  </div>
+
+                  <!-- ประเภทที่ 2 -->
+                  <div class="cms-subdivider">การ์ดประเภทการแข่งขันที่ 2 (ค่าเริ่มต้น: ระดับมัธยมศึกษาตอนต้น ม.1 – ม.3)</div>
+                  <div class="form-group">
+                    <label for="setCat2Tag">ป้ายรหัสหมวดด้านบนการ์ดที่ 2</label>
+                    <input type="text" id="setCat2Tag" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat2Title">หัวข้อการ์ดที่ 2</label>
+                    <input type="text" id="setCat2Title" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat2ShortName">ชื่อย่อประเภทที่ 2 (แสดงในปุ่มเลือกฟอร์มและตาราง)</label>
+                    <input type="text" id="setCat2ShortName" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat2Subtitle">คำอธิบายย่อยใต้หัวข้อการ์ดที่ 2</label>
+                    <input type="text" id="setCat2Subtitle" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat2Eligibility">คุณสมบัติผู้สมัคร (ประเภทที่ 2)</label>
+                    <input type="text" id="setCat2Eligibility" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat2Mode">จำนวนช่องกรอกนักเรียนในฟอร์ม (ประเภทที่ 2)</label>
+                    <select id="setCat2Mode" class="form-control">
+                      <option value="single1">ประเภทเดี่ยว (กรอกนักเรียน 1 คน)</option>
+                      <option value="team2">ประเภททีมคู่ (กรอกนักเรียน 2 คน + มีช่องชื่อทีม)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat2FormatText">ข้อความรูปแบบการแข่งขัน (ประเภทที่ 2)</label>
+                    <input type="text" id="setCat2FormatText" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat2Technique">เทคนิคสีที่กำหนด (ประเภทที่ 2)</label>
+                    <input type="text" id="setCat2Technique" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat2PaperSize">ขนาดกระดาษ (ประเภทที่ 2)</label>
+                    <input type="text" id="setCat2PaperSize" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCat2Grades">ตัวเลือกชั้นเรียนในฟอร์มประเภทที่ 2 (คั่นด้วยเครื่องหมายจุลภาค ,)</label>
+                    <input type="text" id="setCat2Grades" class="form-control" placeholder="ม.1, ม.2, ม.3" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- หมวดที่ 4: ระเบียบการ กติกา รางวัล และข้อมูลติดต่อ -->
+            <div class="cms-section-box" id="cmsBox4">
+              <button type="button" class="cms-section-header" onclick="toggleCmsBox('cmsBox4')">
+                <span>หมวดที่ 4 : ระเบียบการแข่งขัน (ข้อ 1, ข้อ 2) รางวัล/เกียรติบัตร และข้อมูลติดต่อสอบถาม</span>
+                <span>▼</span>
+              </button>
+              <div class="cms-section-body">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="setRulesMainTitle">หัวข้อใหญ่กล่องระเบียบการแข่งขัน</label>
+                    <input type="text" id="setRulesMainTitle" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setRulesDeptLabel">ชื่อหน่วยงานกำกับมุมขวา</label>
+                    <input type="text" id="setRulesDeptLabel" class="form-control" />
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="setClause1Title">หัวข้อระเบียบการฝั่งซ้าย (ข้อ 1)</label>
+                    <input type="text" id="setClause1Title" class="form-control" />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="setClause1Text">รายละเอียดข้อ 1 (พิมพ์บรรทัดละ 1 ข้อย่อย)</label>
+                    <textarea id="setClause1Text" rows="4" class="form-control"></textarea>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="setClause2Title">หัวข้อระเบียบการฝั่งขวา (ข้อ 2)</label>
+                    <input type="text" id="setClause2Title" class="form-control" />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="setRulesText">รายละเอียดข้อ 2 (พิมพ์บรรทัดละ 1 ข้อย่อย)</label>
+                    <textarea id="setRulesText" rows="4" class="form-control"></textarea>
+                  </div>
+
+                  <div class="cms-subdivider">ส่วนแสดงรางวัลและเกียรติบัตร (เลือกเปิดหรือซ่อนได้)</div>
+
+                  <div class="form-group">
+                    <label for="setAwardsEnabled">การแสดงหมวดรางวัลและเกียรติบัตรบนหน้าเว็บ</label>
+                    <select id="setAwardsEnabled" class="form-control">
+                      <option value="hide">ซ่อนไว้ก่อน (ยังไม่แสดงบนหน้าเว็บ)</option>
+                      <option value="show">แสดงรายละเอียดรางวัลและเกียรติบัตรบนหน้าเว็บ</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setAwardsTitle">หัวข้อหมวดรางวัล</label>
+                    <input type="text" id="setAwardsTitle" class="form-control" />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="setAwardsText">รายละเอียดรางวัลแต่ละอันดับ / เกียรติบัตร (พิมพ์บรรทัดละ 1 รายการ)</label>
+                    <textarea id="setAwardsText" rows="4" class="form-control"></textarea>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="setContact">ข้อมูลติดต่อผู้ประสานงานท้ายกล่องระเบียบการ</label>
+                    <input type="text" id="setContact" class="form-control" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- หมวดที่ 5: แบบฟอร์มใบสมัคร ข้อความปิดรับสมัคร ส่วนท้ายเว็บ และรหัสผ่าน -->
+            <div class="cms-section-box" id="cmsBox5">
+              <button type="button" class="cms-section-header" onclick="toggleCmsBox('cmsBox5')">
+                <span>หมวดที่ 5 : ข้อความในแบบฟอร์มใบสมัคร ส่วนท้ายเว็บไซต์ (Footer) และรหัสผ่านผู้ดูแล</span>
+                <span>▼</span>
+              </button>
+              <div class="cms-section-body">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="setFormSecTitle">หัวข้อหมวดใบสมัคร</label>
+                    <input type="text" id="setFormSecTitle" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setFormSecDesc">คำชี้แจงเหนือแบบฟอร์มใบสมัคร</label>
+                    <input type="text" id="setFormSecDesc" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setFormDocTitle">หัวกระดาษในใบสมัคร</label>
+                    <input type="text" id="setFormDocTitle" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setFormDocSub">ชื่อหน่วยงานใต้หัวกระดาษใบสมัคร</label>
+                    <input type="text" id="setFormDocSub" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setRequireDoc">เงื่อนไขการแนบไฟล์เอกสารหลักฐาน</label>
+                    <select id="setRequireDoc" class="form-control">
+                      <option value="optional">ไม่บังคับแนบในระบบ (นำมายื่นวันลงทะเบียนได้)</option>
+                      <option value="required">บังคับแนบไฟล์ทุกครั้งก่อนส่งใบสมัคร</option>
+                      <option value="hidden">ซ่อนช่องอัปโหลดไฟล์ออกจากฟอร์มใบสมัคร</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setDocInstruction">คำชี้แจงการแนบไฟล์เอกสาร</label>
+                    <input type="text" id="setDocInstruction" class="form-control" />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="setFormConfirmNote">ข้อความคำรับรองก่อนปุ่มยืนยันส่งใบสมัคร</label>
+                    <input type="text" id="setFormConfirmNote" class="form-control" />
+                  </div>
+
+                  <div class="cms-subdivider">ข้อความเมื่อประกาศปิดรับสมัคร</div>
+                  <div class="form-group">
+                    <label for="setClosedBadgeText">ข้อความป้ายสถานะเมื่อปิดรับสมัคร</label>
+                    <input type="text" id="setClosedBadgeText" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setClosedTitle">หัวข้อกล่องประกาศเมื่อปิดรับสมัคร</label>
+                    <input type="text" id="setClosedTitle" class="form-control" />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="setClosedDesc">รายละเอียดแจ้งผู้เข้าชมเมื่อปิดรับสมัครแล้ว</label>
+                    <input type="text" id="setClosedDesc" class="form-control" />
+                  </div>
+
+                  <div class="cms-subdivider">ข้อความส่วนท้ายเว็บไซต์ (Footer) และรหัสผ่านเจ้าหน้าที่</div>
+                  <div class="form-group">
+                    <label for="setFooterTitle">ส่วนท้ายเว็บ: ชื่อหน่วยงานหลัก</label>
+                    <input type="text" id="setFooterTitle" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setFooterDesc">ส่วนท้ายเว็บ: คำอธิบายระบบ</label>
+                    <input type="text" id="setFooterDesc" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setFooterSub">ส่วนท้ายเว็บ: หน่วยงานต้นสังกัด</label>
+                    <input type="text" id="setFooterSub" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setFooterCredit">ส่วนท้ายเว็บ: เครดิตผู้พัฒนาออกแบบเว็บ</label>
+                    <input type="text" id="setFooterCredit" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setNewAdminPass">เปลี่ยนรหัสผ่านเข้าหลังบ้าน (เว้นว่างไว้หากใช้รหัสเดิม)</label>
+                    <input type="password" id="setNewAdminPass" class="form-control" placeholder="กำหนดรหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- แท็บ 3: เชื่อมต่อ Google Sheets เพิ่มเติม -->
+        <div id="adminTabCloud" style="display:none;">
+          <div class="document-card">
+            <div class="doc-header">
+              <h3>การเชื่อมต่อฐานข้อมูลสำรอง Google Sheets และ Google Drive (ทางเลือกเสริม)</h3>
+              <span>เมื่อรันบน Netlify ระบบจะบันทึกข้อมูลลงคลาวด์ของ Netlify ให้อัตโนมัติอยู่แล้ว</span>
+            </div>
+            <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:1.1rem;">
+              บนเว็บไซต์ออนไลน์ <code>art-wts2026.netlify.app</code> ระบบมีฐานข้อมูลคลาวด์ในตัว (Netlify Cloud) ที่บันทึกทั้งการแก้ไขหน้าบ้านและใบสมัครจากทุกเครื่องให้อัตโนมัติโดยไม่ต้องตั้งค่าเพิ่ม แต่หากต้องการสำรองข้อมูลส่งเข้า Google Sheets ควบคู่ไปด้วย สามารถนำลิงก์ Web App URL จาก Google Apps Script มาวางเพิ่มเติมด้านล่างได้ครับ
+            </p>
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label for="setGasUrl">Google Apps Script Web App URL (ลงท้ายด้วย <code>/exec</code> - ถ้ามี)</label>
+              <input type="url" id="setGasUrl" class="form-control" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-green" onclick="saveGasUrl()">บันทึก URL Google Sheets</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearAllRegistrationsData()">ล้างข้อมูลใบสมัครทดสอบทั้งหมด</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== MODAL: แก้ไขข้อมูลผู้สมัครรายบุคคล (Admin Edit) ==================== -->
+  <div id="editRegModal" class="modal-backdrop no-print">
+    <div class="modal-card" style="max-width:680px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:0.85rem; margin-bottom:1.1rem;">
+        <h3 style="font-size:1.12rem; color:var(--gov-green-900);" id="editRegModalTitle">แก้ไขข้อมูลผู้สมัคร</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeEditRegModal()">ปิด</button>
+      </div>
+      <form onsubmit="saveEditedRegistration(event)">
+        <input type="hidden" id="editRegId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="editSchoolName">สถานศึกษาต้นสังกัด <span class="req">*</span></label>
+            <input type="text" id="editSchoolName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="editSchoolAffiliation">หน่วยงานต้นสังกัด</label>
+            <input type="text" id="editSchoolAffiliation" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="editSchoolProvince">จังหวัด / เขตพื้นที่</label>
+            <input type="text" id="editSchoolProvince" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="editTeamName">ชื่อทีม (ใส่ - หากเป็นประเภทเดี่ยว)</label>
+            <input type="text" id="editTeamName" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="editS1Name">ชื่อ – นามสกุล ผู้เข้าแข่งขันคนที่ 1 <span class="req">*</span></label>
+            <input type="text" id="editS1Name" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="editS1Grade">ระดับชั้น คนที่ 1</label>
+            <input type="text" id="editS1Grade" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="editS2Name">ชื่อ – นามสกุล คนที่ 2 (ใส่ - หากเป็นประเภทเดี่ยว)</label>
+            <input type="text" id="editS2Name" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="editS2Grade">ระดับชั้น คนที่ 2</label>
+            <input type="text" id="editS2Grade" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="editTeacherName">ครูผู้ฝึกสอน <span class="req">*</span></label>
+            <input type="text" id="editTeacherName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="editTeacherPhone">เบอร์โทรศัพท์</label>
+            <input type="text" id="editTeacherPhone" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="editTeacherLine">Line ID</label>
+            <input type="text" id="editTeacherLine" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="editTeacherEmail">อีเมล</label>
+            <input type="text" id="editTeacherEmail" class="form-control" />
+          </div>
+          <div class="form-group full-width">
+            <label for="editRemark">หมายเหตุ</label>
+            <input type="text" id="editRemark" class="form-control" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.25rem;">
+          <button type="button" class="btn btn-outline" onclick="closeEditRegModal()">ยกเลิก</button>
+          <button type="submit" class="btn btn-green">บันทึกการแก้ไขข้อมูลผู้สมัคร</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: เอกสารยืนยันการรับสมัคร ==================== -->
+  <div id="slipModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="no-print" style="border-bottom:1px solid var(--border-light); padding-bottom:0.85rem; margin-bottom:0.85rem;">
+        <h3 style="font-size:1.18rem; font-weight:700; color:var(--gov-green-900);">บันทึกข้อมูลใบสมัครเข้าสู่ระบบเรียบร้อยแล้ว</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted);">กรุณาพิมพ์หรือบันทึกเอกสารยืนยันฉบับนี้ เพื่อนำมาแสดงต่อเจ้าหน้าที่ ณ จุดลงทะเบียนในวันแข่งขัน</p>
+      </div>
+
+      <div class="slip-box" id="printableSlipContent">
+        <div class="slip-header">
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <img src="logo.png" alt="ตราโรงเรียนวชิรธรรมสาธิต" class="js-school-logo" style="width:52px; height:52px; object-fit:contain;" />
+            <div>
+              <strong style="font-family:'Prompt',sans-serif; font-size:1.02rem; color:var(--gov-green-900); display:block;">เอกสารยืนยันการสมัครเข้าแข่งขันประกวดวาดภาพระบายสี</strong>
+              <span id="slipSubHeader" style="font-size:0.84rem; color:var(--text-secondary);">งานเปิดบ้านวิชาการ (Open House) โรงเรียนวชิรธรรมสาธิต • กลุ่มสาระการเรียนรู้ศิลปะ</span>
+            </div>
+          </div>
+          <div class="slip-id" id="slipRegId">WT-PRI-001</div>
+        </div>
+        <div class="slip-grid" id="slipDetailsGrid"></div>
+      </div>
+
+      <div class="no-print" style="display:flex; justify-content:flex-end; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="printSlip()">พิมพ์เอกสารยืนยัน / บันทึก PDF</button>
+        <button type="button" class="btn btn-green" onclick="closeSlipModal()">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ดูไฟล์เอกสารหลักฐาน ==================== -->
+  <div id="docModal" class="modal-backdrop no-print">
+    <div class="modal-card" style="max-width:720px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 style="font-size:1.08rem; color:var(--gov-green-900);" id="docModalTitle">เอกสารหลักฐานประกอบการสมัคร</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeDocModal()">ปิด</button>
+      </div>
+      <div id="docModalBody" style="text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- พื้นที่สำหรับพิมพ์ใบลงทะเบียนหน้างาน และเกียรติบัตร -->
+  <div id="printSheetArea"></div>
+  <div id="printCertArea"></div>
+
+  <!-- ==================== MODAL: ดูตัวอย่างและดาวน์โหลดเกียรติบัตร ==================== -->
+  <div id="certModal" class="modal-backdrop no-print">
+    <div class="modal-card" style="max-width:860px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; border-bottom:1px solid var(--border-light); padding-bottom:0.75rem; margin-bottom:0.75rem;">
+        <div>
+          <h3 style="font-size:1.12rem; color:var(--gov-green-900);" id="certModalTitle">เกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate)</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted);">เลือกรายชื่อผู้รับด้านล่างเพื่อดาวน์โหลดไฟล์ภาพความละเอียดสูง (.PNG) หรือสั่งพิมพ์ขนาด A4 แนวนอน</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeCertModal()">ปิดหน้าต่าง</button>
+      </div>
+
+      <div id="certRecipientTabs" class="cert-recipient-tabs"></div>
+
+      <div class="cert-canvas-wrap">
+        <canvas id="certCanvas" width="2000" height="1414"></canvas>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="printCurrentCertificate()">พิมพ์เกียรติบัตร / บันทึก PDF (A4 แนวนอน)</button>
+        <button type="button" class="btn btn-green" onclick="downloadCurrentCertificatePng()">ดาวน์โหลดไฟล์ภาพคมชัดสูง (.PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- แจ้งเตือนสถานะ -->
+  <div id="toastMsg" class="toast"></div>
+
+  <!-- ส่วนท้ายเว็บไซต์ทางการ -->
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <div class="footer-logo-medallion">
+          <img src="logo.png" alt="ตราโรงเรียนวชิรธรรมสาธิต" class="js-school-logo" />
+        </div>
+        <div>
+          <h3 id="displayFooterTitle">กลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนวชิรธรรมสาธิต</h3>
+          <p id="displayFooterSub" style="font-size:0.82rem; opacity:0.75; margin-top:0.2rem;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2</p>
+          <p id="displayFooterCredit" style="font-size:0.82rem; color:#1e5b3a; font-weight:500; margin-top:0.3rem;">ผู้พัฒนาออกแบบเว็บ : นางสาวสีวลี ยืนยาว (0990499597)</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261223v31"></script>
+  <script src="features.js?v=20261223v31"></script>
+</body>
+</html>

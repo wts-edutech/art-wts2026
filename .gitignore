@@ -1,0 +1,6 @@
+﻿node_modules/
+.netlify/
+.vercel/
+wt-openhouse-web.zip
+public/
+*.log
