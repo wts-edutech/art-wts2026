@@ -23,8 +23,8 @@ const DEFAULT_SETTINGS = {
   topicSubNote: 'กระดาษวาดเขียน 100 ปอนด์ ขนาด A3 (29.7 × 42.0 ซม.) ประทับตราโรงเรียนวชิรธรรมสาธิต\nโดยทางโรงเรียนจัดเตรียมให้',
   regOpen: 'open',
   scheduleHeading: 'กำหนดการจัดการแข่งขัน',
-  deadline: 'วันที่ 8 มกราคม 2570 เวลา 16.00 น.',
-  deadlineIso: '2027-01-08T16:00:00+07:00',
+  deadline: 'วันที่ 6 มกราคม 2570 เวลา 16.00 น.',
+  deadlineIso: '2027-01-06T16:00:00+07:00',
   compDate: 'วันจัดงานเปิดบ้านวิชาการ (Open House) โรงเรียนวชิรธรรมสาธิต',
   compTime: 'ลงทะเบียน 07.00 – 08.00 น. | แข่งขัน 09.00 – 12.00 น.',
   venue: 'อาคาร 1 ชั้น 2 (กลุ่มสาระการเรียนรู้ศิลปะ)',
@@ -113,7 +113,7 @@ const DEFAULT_SETTINGS = {
   formConfirmNote: 'ข้าพเจ้าขอรับรองว่าข้อมูลข้างต้นเป็นความจริงและผู้สมัครมีคุณสมบัติถูกต้องตามระเบียบการแข่งขัน',
   closedBadgeText: 'ปิดรับสมัครออนไลน์',
   closedTitle: 'ประกาศปิดรับสมัครทางระบบออนไลน์',
-  closedDesc: 'สิ้นสุดระยะเวลารับสมัครออนไลน์ (ปิดรับสมัครวันที่ 8 มกราคม 2570 เวลา 16.00 น.) สถานศึกษาที่ลงทะเบียนไว้สามารถตรวจสอบรายชื่อได้ที่เมนูตรวจสอบรายชื่อผู้สมัคร',
+  closedDesc: 'สิ้นสุดระยะเวลารับสมัครออนไลน์ (ปิดรับสมัครวันที่ 6 มกราคม 2570 เวลา 16.00 น.) สถานศึกษาที่ลงทะเบียนไว้สามารถตรวจสอบรายชื่อได้ที่เมนูตรวจสอบรายชื่อผู้สมัคร',
   footerTitle: 'กลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนวชิรธรรมสาธิต',
   footerDesc: '',
   footerSub: 'สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2',
@@ -252,7 +252,7 @@ function loadSettings() {
       parsed.cat1Eligibility = DEFAULT_SETTINGS.cat1Eligibility;
       parsed.cat1FormatText = DEFAULT_SETTINGS.cat1FormatText;
     }
-    if (!parsed.deadline || parsed.deadline.includes('รอประกาศกำหนดวันปิดรับสมัคร')) {
+    if (!parsed.deadline || parsed.deadline.includes('รอประกาศกำหนดวันปิดรับสมัคร') || parsed.deadline === 'วันที่ 8 มกราคม 2570 เวลา 16.00 น.') {
       parsed.deadline = DEFAULT_SETTINGS.deadline;
     }
     if (!parsed.compTime || parsed.compTime.includes('08.30 – 11.30') || parsed.compTime === 'ลงทะเบียน 08.00 น. | แข่งขัน 09.00 – 12.00 น.') {
@@ -273,8 +273,11 @@ function loadSettings() {
     if (!parsed.topicSubNote || parsed.topicSubNote === 'กระดาษวาดเขียน 100 ปอนด์ ขนาด A3 (29.7 × 42.0 ซม.) ประทับตรากลุ่มสาระฯ ศิลปะ โดยทางโรงเรียนจัดเตรียมให้') {
       parsed.topicSubNote = DEFAULT_SETTINGS.topicSubNote;
     }
-    if (!parsed.deadlineIso) {
+    if (!parsed.deadlineIso || parsed.deadlineIso === '2027-01-08T16:00:00+07:00') {
       parsed.deadlineIso = DEFAULT_SETTINGS.deadlineIso;
+    }
+    if (parsed.closedDesc && parsed.closedDesc.includes('วันที่ 8 มกราคม 2570')) {
+      parsed.closedDesc = DEFAULT_SETTINGS.closedDesc;
     }
     if (parsed.heroMainTitle === 'การแข่งขันทักษะวิชาการ กิจกรรมประกวดวาดภาพระบายสี\nเนื่องในงานเปิดบ้านวิชาการ (Wachirathamsathit Open House)') {
       parsed.heroMainTitle = DEFAULT_SETTINGS.heroMainTitle;
@@ -901,7 +904,7 @@ async function handleRegistrationSubmit(event) {
 
   if (!isRegistrationOpenNow(s)) {
     applySettingsToUI();
-    showToast('ขณะนี้สิ้นสุดระยะเวลารับสมัครแล้ว (ปิดรับสมัครวันที่ 8 มกราคม 2570 เวลา 16.00 น.)');
+    showToast('ขณะนี้สิ้นสุดระยะเวลารับสมัครแล้ว (ปิดรับสมัครวันที่ 6 มกราคม 2570 เวลา 16.00 น.)');
     return;
   }
 
