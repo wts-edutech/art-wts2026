@@ -770,13 +770,16 @@ function buildCertRecipients(entry) {
   const awardText = entry.award || 'เข้าร่วมการแข่งขัน';
   const medalPart = entry.medal ? ` (ระดับ${entry.medal})` : '';
   const levelInfo = `การประกวดวาดภาพระบายสี ${entry.levelLabel || ''} (${entry.colorTechnique || ''})`;
+  const studentAchieve = awardText === 'เข้าร่วมการแข่งขัน'
+    ? `ได้เข้าร่วมการแข่งขัน${medalPart}`
+    : `ได้รับ${awardText}${medalPart}`;
 
   const list = [
     {
       tabLabel: `1. นักเรียน: ${entry.student1Name}`,
       personName: entry.student1Name,
       schoolLine: entry.schoolName,
-      achievementLine: `ได้รับ${awardText}${medalPart}`,
+      achievementLine: studentAchieve,
       activityLine: levelInfo,
       certCodeSuffix: '-S1'
     }
@@ -787,7 +790,7 @@ function buildCertRecipients(entry) {
       tabLabel: `2. นักเรียน: ${entry.student2Name}`,
       personName: entry.student2Name,
       schoolLine: entry.schoolName,
-      achievementLine: `ได้รับ${awardText}${medalPart}`,
+      achievementLine: studentAchieve,
       activityLine: levelInfo,
       certCodeSuffix: '-S2'
     });
@@ -943,13 +946,16 @@ async function drawCertificateCanvas(entry, recipient) {
   ctx.font = '600 36px "Sarabun", sans-serif';
   ctx.fillText(recipient.activityLine, W / 2, 816);
 
-  // หัวข้อการประกวด (ถ้าประกาศหัวข้อแล้ว และไม่ใช่ข้อความรอประกาศ)
+  // หัวข้อการประกวด (เลือกให้ตรงตามระดับชั้นของผู้รับเกียรติบัตร และตัดเครื่องหมายคำพูดซ้ำ)
   let nextY = 880;
-  const topicTxt = s.topicMain || '';
-  if (topicTxt && !topicTxt.includes('รอประกาศ')) {
+  const rawTopic = entry.level === 'junior'
+    ? ((s.topicJunior || '').trim() || s.topicMain || '')
+    : ((s.topicPrimary || '').trim() || s.topicMain || '');
+  const cleanTopic = rawTopic.replace(/^[“"']+|[”"']+$/g, '').trim();
+  if (cleanTopic && !cleanTopic.includes('รอประกาศ')) {
     ctx.fillStyle = '#334155';
     ctx.font = '500 33px "Sarabun", sans-serif';
-    ctx.fillText(`หัวข้อ “${topicTxt}”`, W / 2, nextY);
+    ctx.fillText(`หัวข้อ “${cleanTopic}”`, W / 2, nextY);
     nextY += 60;
   }
 
