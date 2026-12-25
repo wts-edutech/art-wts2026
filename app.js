@@ -12,7 +12,7 @@ const STORAGE_KEYS = {
   ADMIN_PASS_TOKEN: 'wt_openhouse_art_admin_token'
 };
 
-const HARDCODED_GAS_URL = '';
+const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbxGUKYr8sDPF0i614msNzam_FqAPh-82pulibk0XL5cJ0_mXJU036iITnuyUXdCpT8S/exec';
 
 const DEFAULT_SETTINGS = {
   // หมวดที่ 1: หัวข้อการประกวด สถานะ และตารางกำหนดการ
