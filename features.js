@@ -170,6 +170,14 @@ function renderSingleQuotaCard(level, boxId, btnId, defaultBtnLabel, maxTotal, m
   const btn = document.getElementById(btnId);
   if (!box || !btn) return;
 
+  const isOpen = typeof isRegistrationOpenNow === 'function' ? isRegistrationOpenNow() : true;
+  if (!isOpen) {
+    btn.style.display = 'none';
+    box.style.display = 'none';
+    return;
+  }
+
+  btn.style.display = '';
   const count = registrations.filter(r => r.level === level).length;
   const isFull = maxTotal > 0 && count >= maxTotal;
 

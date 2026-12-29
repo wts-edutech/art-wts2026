@@ -42,7 +42,7 @@
           <svg class="icon-svg" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
           ระเบียบการแข่งขัน
         </button>
-        <button class="nav-btn" id="navBtnRegister" onclick="goToRegister()">
+        <button class="nav-btn" id="navBtnRegister" style="display:none;" onclick="goToRegister()">
           <svg class="icon-svg" style="width:16px;height:16px;stroke:#5d8f56;" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           ส่งใบสมัครเข้าแข่งขัน
         </button>
@@ -348,7 +348,7 @@
                   </tbody>
                 </table>
                 <div id="cat1QuotaBox" class="quota-bar-box" style="display:none;"></div>
-                <button type="button" id="displayCat1Btn" class="btn btn-primary" style="width:100%;" onclick="selectCategoryAndScroll('primary')">
+                <button type="button" id="displayCat1Btn" class="btn btn-primary" style="width:100%; display:none;" onclick="selectCategoryAndScroll('primary')">
                   เลือกสมัครระดับประถมศึกษา (ป.4 – ป.6)
                 </button>
               </div>
@@ -389,7 +389,7 @@
                   </tbody>
                 </table>
                 <div id="cat2QuotaBox" class="quota-bar-box" style="display:none;"></div>
-                <button type="button" id="displayCat2Btn" class="btn btn-green" style="width:100%;" onclick="selectCategoryAndScroll('junior')">
+                <button type="button" id="displayCat2Btn" class="btn btn-green" style="width:100%; display:none;" onclick="selectCategoryAndScroll('junior')">
                   เลือกสมัครระดับมัธยมศึกษาตอนต้น (ม.1 – ม.3)
                 </button>
               </div>
@@ -707,7 +707,7 @@
             <h2 style="font-size:1.3rem; font-weight:700; color:var(--gov-green-900);">ตรวจสอบรายชื่อและสถานะการรับสมัคร</h2>
             <p style="color:var(--text-muted); font-size:0.9rem;">ค้นหาข้อมูลจากรหัสประจำตัวผู้สมัคร ชื่อสถานศึกษา ชื่อทีม หรือชื่อนักเรียน (สงวนข้อมูลส่วนบุคคลตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล)</p>
           </div>
-          <button type="button" class="btn btn-green btn-sm" onclick="goToRegister()">กรอกใบสมัครเพิ่มเติม</button>
+          <button type="button" id="lookupRegisterBtn" class="btn btn-green btn-sm" style="display:none;" onclick="goToRegister()">กรอกใบสมัครเพิ่มเติม</button>
         </div>
 
         <div class="search-bar">
@@ -841,7 +841,8 @@
               <h2 style="font-size:1.3rem; font-weight:700; color:var(--gov-green-900);">ระบบบริหารจัดการข้อมูลและเนื้อหาเว็บไซต์ (Admin &amp; CMS)</h2>
               <p style="font-size:0.86rem; color:var(--text-muted);" id="syncStatusIndicator">กำลังตรวจสอบสถานะฐานข้อมูล...</p>
             </div>
-            <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap; align-items:center;">
+              <button type="button" id="quickToggleRegBtn" class="btn btn-sm btn-green" onclick="quickToggleRegistrationOpen()">เปิดหน้ารับสมัคร</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="switchView('home')">ดูหน้าบ้านจริง</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="refreshAllData(true)">ดึงข้อมูลล่าสุด</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="adminLogout()">ออกจากระบบ</button>
@@ -1166,10 +1167,10 @@
                     <input type="text" id="setTopicLabel" class="form-control" />
                   </div>
                   <div class="form-group">
-                    <label for="setRegOpen">สถานะการเปิดรับสมัคร</label>
+                    <label for="setRegOpen">สถานะการเปิด-ปิดหน้ารับสมัคร</label>
                     <select id="setRegOpen" class="form-control">
-                      <option value="open">เปิดรับสมัครออนไลน์ตามปกติ</option>
-                      <option value="closed">ปิดรับสมัครออนไลน์</option>
+                      <option value="open">เปิดรับสมัครออนไลน์ตามปกติ (แสดงเมนูและหน้ารับสมัคร)</option>
+                      <option value="closed">ปิดและซ่อนหน้ารับสมัคร (ไม่แสดงเมนู ปุ่มสมัคร และแบบฟอร์ม)</option>
                     </select>
                   </div>
 
@@ -1772,7 +1773,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261225v35"></script>
-  <script src="features.js?v=20261225v35"></script>
+  <script src="app.js?v=20261229v36"></script>
+  <script src="features.js?v=20261229v36"></script>
 </body>
 </html>

@@ -21,7 +21,8 @@ const DEFAULT_SETTINGS = {
   topicPrimary: '“ร้อยใจภักดิ์ รักแม่แห่งแผ่นดิน”',
   topicJunior: '“ศิลป์แห่งแผ่นดิน: สืบสานพระราชปณิธานพระพันปีหลวง”',
   topicSubNote: 'กระดาษวาดเขียน 100 ปอนด์ ขนาด A3 (29.7 × 42.0 ซม.) ประทับตราโรงเรียนวชิรธรรมสาธิต\nโดยทางโรงเรียนจัดเตรียมให้',
-  regOpen: 'open',
+  regOpen: 'closed',
+  regOpenPolicyVersion: 2,
   scheduleHeading: 'กำหนดการจัดการแข่งขัน',
   deadline: 'วันที่ 6 มกราคม 2570 เวลา 16.00 น.',
   deadlineIso: '2027-01-06T16:00:00+07:00',
@@ -282,6 +283,10 @@ function loadSettings() {
     if (parsed.heroMainTitle === 'การแข่งขันทักษะวิชาการ กิจกรรมประกวดวาดภาพระบายสี\nเนื่องในงานเปิดบ้านวิชาการ (Wachirathamsathit Open House)') {
       parsed.heroMainTitle = DEFAULT_SETTINGS.heroMainTitle;
     }
+    if (Number(parsed.regOpenPolicyVersion || 0) < 2) {
+      parsed.regOpen = 'closed';
+      parsed.regOpenPolicyVersion = 2;
+    }
     return { ...DEFAULT_SETTINGS, ...parsed, gasUrl: HARDCODED_GAS_URL || parsed.gasUrl || '' };
   } catch (e) {
     return { ...DEFAULT_SETTINGS };
@@ -336,7 +341,12 @@ async function refreshAllData(notifyUser = false) {
         if (data && data.ok && data.cloud === 'netlify-blobs') {
           isNetlifyCloudActive = true;
           if (data.settings && Object.keys(data.settings).length > 0) {
-            appSettings = { ...DEFAULT_SETTINGS, ...appSettings, ...data.settings };
+            const incomingSettings = { ...data.settings };
+            if (Number(incomingSettings.regOpenPolicyVersion || 0) < 2) {
+              incomingSettings.regOpen = 'closed';
+              incomingSettings.regOpenPolicyVersion = 2;
+            }
+            appSettings = { ...DEFAULT_SETTINGS, ...appSettings, ...incomingSettings };
             saveSettingsLocal();
           }
           if (Array.isArray(data.registrations)) {
@@ -409,28 +419,55 @@ function applySettingsToUI() {
   }
   setText('navDeptSubtitle', s.navSubtitle);
 
-  // สถานะเปิด/ปิดรับสมัคร (รองรับทั้งปิดด้วยตนเองและปิดอัตโนมัติตามวันเวลาที่กำหนด)
+  // สถานะเปิด/ปิดรับสมัคร (เมื่อปิดจะซ่อนเมนู ปุ่มสมัคร และหน้าฟอร์มรับสมัครทั้งหมดไม่ให้เห็น)
   const isOpen = isRegistrationOpenNow(s);
   const badgeStatus = document.getElementById('badgeStatus');
   const heroRegBtn = document.getElementById('heroRegisterBtn');
+  const navRegBtn = document.getElementById('navBtnRegister');
+  const cat1Btn = document.getElementById('displayCat1Btn');
+  const cat2Btn = document.getElementById('displayCat2Btn');
+  const lookupRegBtn = document.getElementById('lookupRegisterBtn');
   const regFormEl = document.getElementById('registrationForm');
   const closedBoxEl = document.getElementById('closedNoticeBox');
+  const viewRegEl = document.getElementById('viewRegister');
+  const quickToggleBtn = document.getElementById('quickToggleRegBtn');
+
   if (isOpen) {
     if (badgeStatus) {
       badgeStatus.innerHTML = `<span class="status-dot"></span> ${escapeHtml(s.openBadgeText)}`;
       badgeStatus.className = 'status-tag open';
     }
+    if (navRegBtn) navRegBtn.style.display = '';
+    if (cat1Btn) cat1Btn.style.display = '';
+    if (cat2Btn) cat2Btn.style.display = '';
+    if (lookupRegBtn) lookupRegBtn.style.display = '';
     if (regFormEl) regFormEl.style.display = 'block';
     if (closedBoxEl) closedBoxEl.style.display = 'none';
     if (heroRegBtn) heroRegBtn.style.display = 'inline-flex';
+    if (quickToggleBtn) {
+      quickToggleBtn.textContent = 'ปิดและซ่อนหน้ารับสมัคร';
+      quickToggleBtn.className = 'btn btn-sm btn-danger';
+    }
   } else {
     if (badgeStatus) {
       badgeStatus.innerHTML = `<span class="status-dot"></span> ${escapeHtml(s.closedBadgeText)}`;
       badgeStatus.className = 'status-tag closed';
     }
+    if (navRegBtn) navRegBtn.style.display = 'none';
+    if (cat1Btn) cat1Btn.style.display = 'none';
+    if (cat2Btn) cat2Btn.style.display = 'none';
+    if (lookupRegBtn) lookupRegBtn.style.display = 'none';
     if (regFormEl) regFormEl.style.display = 'none';
-    if (closedBoxEl) closedBoxEl.style.display = 'block';
+    if (closedBoxEl) closedBoxEl.style.display = 'none';
     if (heroRegBtn) heroRegBtn.style.display = 'none';
+    if (quickToggleBtn) {
+      quickToggleBtn.textContent = 'เปิดหน้ารับสมัคร';
+      quickToggleBtn.className = 'btn btn-sm btn-green';
+    }
+    // หากผู้เข้าชมกำลังอยู่หน้า #register ให้พากลับหน้าแรกทันที
+    if (viewRegEl && viewRegEl.classList.contains('active')) {
+      switchView('home', true);
+    }
   }
 
   // Hero Banner (โทนเขียวฟอเรสต์ + ป้ายพู่กันสีชมพูโรส)
@@ -645,6 +682,13 @@ function switchView(viewName, updateHash = true) {
     if (updateHash) history.replaceState(null, '', '#home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else if (viewName === 'register') {
+    if (!isRegistrationOpenNow()) {
+      document.getElementById('viewHome').classList.add('active');
+      document.getElementById('navBtnHome').classList.add('active');
+      if (updateHash) history.replaceState(null, '', '#home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     document.getElementById('viewRegister').classList.add('active');
     document.getElementById('navBtnRegister').classList.add('active');
     if (updateHash) history.replaceState(null, '', '#register');
@@ -671,12 +715,42 @@ function switchView(viewName, updateHash = true) {
 }
 
 function goToRegister() {
+  if (!isRegistrationOpenNow()) {
+    switchView('home', true);
+    return;
+  }
   switchView('register', true);
 }
 
 function selectCategoryAndScroll(level) {
+  if (!isRegistrationOpenNow()) {
+    switchView('home', true);
+    return;
+  }
   setFormLevel(level);
   switchView('register', true);
+}
+
+async function quickToggleRegistrationOpen() {
+  const nextState = appSettings.regOpen === 'open' ? 'closed' : 'open';
+  appSettings.regOpen = nextState;
+  appSettings.regOpenPolicyVersion = 2;
+
+  const setRegEl = document.getElementById('setRegOpen');
+  if (setRegEl) setRegEl.value = nextState;
+
+  const msg =
+    nextState === 'open'
+      ? 'เปิดระบบรับสมัครแล้ว (แสดงเมนูและหน้าฟอร์มรับสมัครบนหน้าเว็บ)'
+      : 'ปิดและซ่อนหน้ารับสมัครแล้ว (ไม่แสดงเมนู ปุ่มสมัคร และแบบฟอร์มบนหน้าเว็บ)';
+
+  if (typeof persistSettingsEverywhere === 'function') {
+    await persistSettingsEverywhere(msg);
+  } else {
+    saveSettingsLocal();
+    applySettingsToUI();
+    showToast(msg);
+  }
 }
 
 /* ==================== DYNAMIC FORM LEVEL SWITCHING ==================== */
@@ -1682,6 +1756,7 @@ async function saveEventSettings(event) {
     const el = document.getElementById(inputId);
     if (el) appSettings[key] = el.value.trim();
   });
+  appSettings.regOpenPolicyVersion = 2;
 
   const newPass = (document.getElementById('setNewAdminPass')?.value || '').trim();
   const currentAdminPass = getSessionAdminPass();
@@ -1810,7 +1885,12 @@ async function syncFromGoogleSheets(notifyUser = false) {
     const data = await res.json();
     if (data && data.ok) {
       if (data.settings && Object.keys(data.settings).length > 0) {
-        appSettings = { ...appSettings, ...data.settings };
+        const incomingSettings = { ...data.settings };
+        if (Number(incomingSettings.regOpenPolicyVersion || 0) < 2) {
+          incomingSettings.regOpen = 'closed';
+          incomingSettings.regOpenPolicyVersion = 2;
+        }
+        appSettings = { ...appSettings, ...incomingSettings };
         saveSettingsLocal();
         applySettingsToUI();
       }
