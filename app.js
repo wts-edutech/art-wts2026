@@ -34,22 +34,21 @@ const DEFAULT_SETTINGS = {
   // หมวดที่ 2: ส่วนหัวเว็บไซต์ โลโก้ และแบนเนอร์หน้าแรก
   topSchool: 'โรงเรียนวชิรธรรมสาธิต',
   topDistrict: 'สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2',
-  navTitle: 'ระบบรับสมัครการประกวดวาดภาพระบายสี งาน Open House',
+  navTitle: 'WT Art Contest • Open House',
   navSubtitle: 'กลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนวชิรธรรมสาธิต กรุงเทพมหานคร',
   customLogoData: '',
   customArtBgData: '',
   artBgSoftness: '0.12',
   openBadgeText: 'เปิดรับสมัครออนไลน์',
-  eventTitle: 'งานเปิดบ้านวิชาการ (Open House) โรงเรียนวชิรธรรมสาธิต',
+  eventTitle: 'WT Art Contest • Open House โรงเรียนวชิรธรรมสาธิต',
   heroKicker: 'ประกาศกลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนวชิรธรรมสาธิต',
   heroKickerSub: 'สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2',
   heroMainTitle: [
-    'การแข่งขันทักษะวิชาการ',
-    'กิจกรรมประกวดวาดภาพระบายสี',
-    'เนื่องในงานเปิดบ้านวิชาการ',
-    '(Wachirathamsathit Open House)'
+    'WT Art Contest',
+    'ประกวดวาดภาพระบายสี',
+    'Wachirathamsathit Open House'
   ].join('\n'),
-  heroSubtitle: 'ขอเชิญสถานศึกษาส่งนักเรียนระดับชั้นประถมศึกษาปีที่ 4–6 และระดับชั้นมัธยมศึกษาปีที่ 1–3 เข้าร่วมการประกวดวาดภาพระบายสี เพื่อส่งเสริมทักษะทางทัศนศิลป์และความคิดสร้างสรรค์ของเยาวชน',
+  heroSubtitle: 'เชิญชวนนักเรียนระดับชั้น ป.4–ป.6 และ ม.1–ม.3 ร่วมประชันฝีมือทัศนศิลป์และความคิดสร้างสรรค์ ในงานเปิดบ้านวิชาการ โรงเรียนวชิรธรรมสาธิต',
 
   // หมวดที่ 3: รายละเอียดประเภทการแข่งขันทั้ง 2 ประเภท
   catSecTitle: 'ประเภทและระดับชั้นที่เปิดรับสมัคร',
@@ -280,8 +279,15 @@ function loadSettings() {
     if (parsed.closedDesc && parsed.closedDesc.includes('วันที่ 8 มกราคม 2570')) {
       parsed.closedDesc = DEFAULT_SETTINGS.closedDesc;
     }
-    if (parsed.heroMainTitle === 'การแข่งขันทักษะวิชาการ กิจกรรมประกวดวาดภาพระบายสี\nเนื่องในงานเปิดบ้านวิชาการ (Wachirathamsathit Open House)') {
+    if (parsed.heroMainTitle === 'การแข่งขันทักษะวิชาการ กิจกรรมประกวดวาดภาพระบายสี\nเนื่องในงานเปิดบ้านวิชาการ (Wachirathamsathit Open House)' ||
+        parsed.heroMainTitle === 'การแข่งขันทักษะวิชาการ\nกิจกรรมประกวดวาดภาพระบายสี\nเนื่องในงานเปิดบ้านวิชาการ\n(Wachirathamsathit Open House)') {
       parsed.heroMainTitle = DEFAULT_SETTINGS.heroMainTitle;
+    }
+    if (parsed.navTitle === 'ระบบรับสมัครการประกวดวาดภาพระบายสี งาน Open House') {
+      parsed.navTitle = DEFAULT_SETTINGS.navTitle;
+    }
+    if (parsed.heroSubtitle === 'ขอเชิญสถานศึกษาส่งนักเรียนระดับชั้นประถมศึกษาปีที่ 4–6 และระดับชั้นมัธยมศึกษาปีที่ 1–3 เข้าร่วมการประกวดวาดภาพระบายสี เพื่อส่งเสริมทักษะทางทัศนศิลป์และความคิดสร้างสรรค์ของเยาวชน') {
+      parsed.heroSubtitle = DEFAULT_SETTINGS.heroSubtitle;
     }
     if (Number(parsed.regOpenPolicyVersion || 0) < 2) {
       parsed.regOpen = 'closed';
@@ -346,6 +352,12 @@ async function refreshAllData(notifyUser = false) {
               incomingSettings.regOpen = 'closed';
               incomingSettings.regOpenPolicyVersion = 2;
             }
+            if (incomingSettings.navTitle === 'ระบบรับสมัครการประกวดวาดภาพระบายสี งาน Open House') {
+              incomingSettings.navTitle = DEFAULT_SETTINGS.navTitle;
+            }
+            if (incomingSettings.heroMainTitle && incomingSettings.heroMainTitle.startsWith('การแข่งขันทักษะวิชาการ')) {
+              incomingSettings.heroMainTitle = DEFAULT_SETTINGS.heroMainTitle;
+            }
             appSettings = { ...DEFAULT_SETTINGS, ...appSettings, ...incomingSettings };
             saveSettingsLocal();
           }
@@ -408,7 +420,14 @@ function applySettingsToUI() {
   const navTitleEl = document.getElementById('navEventName');
   if (navTitleEl) {
     const t = String(s.navTitle || '');
-    const splitIdx = t.indexOf('งาน Open House');
+    const splitToken = t.includes('• Open House')
+      ? '• Open House'
+      : t.includes('งาน Open House')
+        ? 'งาน Open House'
+        : t.includes('Open House')
+          ? 'Open House'
+          : '';
+    const splitIdx = splitToken ? t.indexOf(splitToken) : -1;
     if (splitIdx > 0) {
       const firstPart = t.slice(0, splitIdx).trim();
       const secondPart = t.slice(splitIdx).trim();
@@ -1889,6 +1908,12 @@ async function syncFromGoogleSheets(notifyUser = false) {
         if (Number(incomingSettings.regOpenPolicyVersion || 0) < 2) {
           incomingSettings.regOpen = 'closed';
           incomingSettings.regOpenPolicyVersion = 2;
+        }
+        if (incomingSettings.navTitle === 'ระบบรับสมัครการประกวดวาดภาพระบายสี งาน Open House') {
+          incomingSettings.navTitle = DEFAULT_SETTINGS.navTitle;
+        }
+        if (incomingSettings.heroMainTitle && incomingSettings.heroMainTitle.startsWith('การแข่งขันทักษะวิชาการ')) {
+          incomingSettings.heroMainTitle = DEFAULT_SETTINGS.heroMainTitle;
         }
         appSettings = { ...appSettings, ...incomingSettings };
         saveSettingsLocal();
