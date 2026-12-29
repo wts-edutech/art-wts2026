@@ -22,7 +22,8 @@ const DEFAULT_SETTINGS = {
   topicJunior: '“ศิลป์แห่งแผ่นดิน: สืบสานพระราชปณิธานพระพันปีหลวง”',
   topicSubNote: 'กระดาษวาดเขียน 100 ปอนด์ ขนาด A3 (29.7 × 42.0 ซม.) ประทับตราโรงเรียนวชิรธรรมสาธิต\nโดยทางโรงเรียนจัดเตรียมให้',
   regOpen: 'closed',
-  regOpenPolicyVersion: 2,
+  showLookupMenu: 'hide',
+  regOpenPolicyVersion: 3,
   scheduleHeading: 'กำหนดการจัดการแข่งขัน',
   deadline: 'วันที่ 6 มกราคม 2570 เวลา 16.00 น.',
   deadlineIso: '2027-01-06T16:00:00+07:00',
@@ -291,7 +292,10 @@ function loadSettings() {
     }
     if (Number(parsed.regOpenPolicyVersion || 0) < 2) {
       parsed.regOpen = 'closed';
-      parsed.regOpenPolicyVersion = 2;
+    }
+    if (Number(parsed.regOpenPolicyVersion || 0) < 3) {
+      parsed.showLookupMenu = 'hide';
+      parsed.regOpenPolicyVersion = 3;
     }
     return { ...DEFAULT_SETTINGS, ...parsed, gasUrl: HARDCODED_GAS_URL || parsed.gasUrl || '' };
   } catch (e) {
@@ -350,7 +354,10 @@ async function refreshAllData(notifyUser = false) {
             const incomingSettings = { ...data.settings };
             if (Number(incomingSettings.regOpenPolicyVersion || 0) < 2) {
               incomingSettings.regOpen = 'closed';
-              incomingSettings.regOpenPolicyVersion = 2;
+            }
+            if (Number(incomingSettings.regOpenPolicyVersion || 0) < 3) {
+              incomingSettings.showLookupMenu = 'hide';
+              incomingSettings.regOpenPolicyVersion = 3;
             }
             if (incomingSettings.navTitle === 'ระบบรับสมัครการประกวดวาดภาพระบายสี งาน Open House') {
               incomingSettings.navTitle = DEFAULT_SETTINGS.navTitle;
@@ -487,6 +494,28 @@ function applySettingsToUI() {
     if (viewRegEl && viewRegEl.classList.contains('active')) {
       switchView('home', true);
     }
+  }
+
+  // ซ่อน/แสดงเมนู "ตรวจสอบรายชื่อผู้สมัคร" และ "ประกาศผลรางวัล"
+  const showLookup = s.showLookupMenu === 'show';
+  const showResultsMenu = s.resultsPublished === 'show';
+  const navLookupBtn = document.getElementById('navBtnLookup');
+  const navResultsBtn = document.getElementById('navBtnResults');
+  const viewLookupEl = document.getElementById('viewLookup');
+  const viewResultsEl = document.getElementById('viewResults');
+  const quickLookupBtn = document.getElementById('quickToggleLookupBtn');
+
+  if (navLookupBtn) navLookupBtn.style.display = showLookup ? '' : 'none';
+  if (quickLookupBtn) {
+    quickLookupBtn.textContent = showLookup ? 'ซ่อนเมนูตรวจรายชื่อ' : 'แสดงเมนูตรวจรายชื่อ';
+  }
+  if (!showLookup && viewLookupEl && viewLookupEl.classList.contains('active')) {
+    switchView('home', true);
+  }
+
+  if (navResultsBtn) navResultsBtn.style.display = showResultsMenu ? '' : 'none';
+  if (!showResultsMenu && viewResultsEl && viewResultsEl.classList.contains('active')) {
+    switchView('home', true);
   }
 
   // Hero Banner (โทนเขียวฟอเรสต์ + ป้ายพู่กันสีชมพูโรส)
@@ -713,12 +742,26 @@ function switchView(viewName, updateHash = true) {
     if (updateHash) history.replaceState(null, '', '#register');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else if (viewName === 'lookup') {
+    if ((appSettings.showLookupMenu || DEFAULT_SETTINGS.showLookupMenu) !== 'show') {
+      document.getElementById('viewHome').classList.add('active');
+      document.getElementById('navBtnHome').classList.add('active');
+      if (updateHash) history.replaceState(null, '', '#home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     document.getElementById('viewLookup').classList.add('active');
     document.getElementById('navBtnLookup').classList.add('active');
     renderPublicLookup();
     if (updateHash) history.replaceState(null, '', '#lookup');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else if (viewName === 'results') {
+    if ((appSettings.resultsPublished || DEFAULT_SETTINGS.resultsPublished) !== 'show') {
+      document.getElementById('viewHome').classList.add('active');
+      document.getElementById('navBtnHome').classList.add('active');
+      if (updateHash) history.replaceState(null, '', '#home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     document.getElementById('viewResults').classList.add('active');
     document.getElementById('navBtnResults').classList.add('active');
     if (typeof renderPublicResultsView === 'function') renderPublicResultsView();
@@ -753,7 +796,7 @@ function selectCategoryAndScroll(level) {
 async function quickToggleRegistrationOpen() {
   const nextState = appSettings.regOpen === 'open' ? 'closed' : 'open';
   appSettings.regOpen = nextState;
-  appSettings.regOpenPolicyVersion = 2;
+  appSettings.regOpenPolicyVersion = 3;
 
   const setRegEl = document.getElementById('setRegOpen');
   if (setRegEl) setRegEl.value = nextState;
@@ -762,6 +805,28 @@ async function quickToggleRegistrationOpen() {
     nextState === 'open'
       ? 'เปิดระบบรับสมัครแล้ว (แสดงเมนูและหน้าฟอร์มรับสมัครบนหน้าเว็บ)'
       : 'ปิดและซ่อนหน้ารับสมัครแล้ว (ไม่แสดงเมนู ปุ่มสมัคร และแบบฟอร์มบนหน้าเว็บ)';
+
+  if (typeof persistSettingsEverywhere === 'function') {
+    await persistSettingsEverywhere(msg);
+  } else {
+    saveSettingsLocal();
+    applySettingsToUI();
+    showToast(msg);
+  }
+}
+
+async function quickToggleLookupMenu() {
+  const nextState = appSettings.showLookupMenu === 'show' ? 'hide' : 'show';
+  appSettings.showLookupMenu = nextState;
+  appSettings.regOpenPolicyVersion = 3;
+
+  const setEl = document.getElementById('setShowLookupMenu');
+  if (setEl) setEl.value = nextState;
+
+  const msg =
+    nextState === 'show'
+      ? 'แสดงเมนู "ตรวจสอบรายชื่อผู้สมัคร" บนหน้าเว็บแล้ว'
+      : 'ซ่อนเมนู "ตรวจสอบรายชื่อผู้สมัคร" บนหน้าเว็บแล้ว';
 
   if (typeof persistSettingsEverywhere === 'function') {
     await persistSettingsEverywhere(msg);
@@ -1679,6 +1744,7 @@ function closeDocModal() {
 const CMS_FIELD_MAP = {
   setTopicLabel: 'topicLabel',
   setRegOpen: 'regOpen',
+  setShowLookupMenu: 'showLookupMenu',
   setTopicMain: 'topicMain',
   setTopicPrimary: 'topicPrimary',
   setTopicJunior: 'topicJunior',
@@ -1775,7 +1841,7 @@ async function saveEventSettings(event) {
     const el = document.getElementById(inputId);
     if (el) appSettings[key] = el.value.trim();
   });
-  appSettings.regOpenPolicyVersion = 2;
+  appSettings.regOpenPolicyVersion = 3;
 
   const newPass = (document.getElementById('setNewAdminPass')?.value || '').trim();
   const currentAdminPass = getSessionAdminPass();
@@ -1907,7 +1973,10 @@ async function syncFromGoogleSheets(notifyUser = false) {
         const incomingSettings = { ...data.settings };
         if (Number(incomingSettings.regOpenPolicyVersion || 0) < 2) {
           incomingSettings.regOpen = 'closed';
-          incomingSettings.regOpenPolicyVersion = 2;
+        }
+        if (Number(incomingSettings.regOpenPolicyVersion || 0) < 3) {
+          incomingSettings.showLookupMenu = 'hide';
+          incomingSettings.regOpenPolicyVersion = 3;
         }
         if (incomingSettings.navTitle === 'ระบบรับสมัครการประกวดวาดภาพระบายสี งาน Open House') {
           incomingSettings.navTitle = DEFAULT_SETTINGS.navTitle;
